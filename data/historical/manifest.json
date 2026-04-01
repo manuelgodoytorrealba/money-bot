@@ -1,0 +1,23 @@
+[
+  {
+    "source": "binance",
+    "asset": "BTCUSDT",
+    "timeframe": "1h",
+    "rows": 481,
+    "path": "data/historical/binance/BTCUSDT/1h.csv"
+  },
+  {
+    "source": "binance",
+    "asset": "ADAUSDT",
+    "timeframe": "1h",
+    "rows": 481,
+    "path": "data/historical/binance/ADAUSDT/1h.csv"
+  },
+  {
+    "source": "binance",
+    "asset": "ETHUSDT",
+    "timeframe": "1h",
+    "rows": 481,
+    "path": "data/historical/binance/ETHUSDT/1h.csv"
+  }
+]

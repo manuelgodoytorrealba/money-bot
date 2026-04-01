@@ -1,0 +1,40 @@
+[
+  {
+    "market_id": "mkt-election-1",
+    "question": "Candidate A wins regional election?",
+    "market_type": "election",
+    "implied_probability": 0.47,
+    "liquidity": 12000.0,
+    "timestamp": "2026-03-29T15:00:00Z",
+    "related_market_ids": ["mkt-election-2"],
+    "evidence": [
+      {"label": "trustworthy_source", "strength": 0.9},
+      {"label": "weak_source", "strength": 0.5}
+    ]
+  },
+  {
+    "market_id": "mkt-election-2",
+    "question": "Party A gets over 48% vote share?",
+    "market_type": "election",
+    "implied_probability": 0.58,
+    "liquidity": 9000.0,
+    "timestamp": "2026-03-29T15:00:00Z",
+    "related_market_ids": ["mkt-election-1"],
+    "evidence": [
+      {"label": "trustworthy_source", "strength": 0.6}
+    ]
+  },
+  {
+    "market_id": "mkt-policy-1",
+    "question": "Central bank cuts rates before July?",
+    "market_type": "policy",
+    "implied_probability": 0.33,
+    "liquidity": 15000.0,
+    "timestamp": "2026-03-29T15:00:00Z",
+    "related_market_ids": [],
+    "evidence": [
+      {"label": "contradictory_signal", "strength": 0.7},
+      {"label": "weak_source", "strength": 0.3}
+    ]
+  }
+]

@@ -1,0 +1,18 @@
+[Unit]
+Description=Money Bot Polymarket Paper Runtime
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/manuel/Desarrollos/money-bot
+EnvironmentFile=/home/manuel/Desarrollos/money-bot/.env
+ExecStart=/usr/bin/python3 /home/manuel/Desarrollos/money-bot/main.py run
+Restart=always
+RestartSec=10
+TimeoutStopSec=20
+StandardOutput=append:/home/manuel/Desarrollos/money-bot/logs/systemd.out.log
+StandardError=append:/home/manuel/Desarrollos/money-bot/logs/systemd.err.log
+
+[Install]
+WantedBy=multi-user.target

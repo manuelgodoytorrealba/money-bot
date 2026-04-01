@@ -1,0 +1,211 @@
+system:
+  loop_interval_seconds: 20
+  report_hour_utc: 21
+  max_cycles: 0
+  log_dir: logs
+
+risk:
+  starting_bankroll: 50.0
+  max_trade_fraction: 0.02
+  max_total_exposure_fraction: 0.10
+  max_daily_drawdown_fraction: 0.02
+  max_weekly_drawdown_fraction: 0.05
+  max_trades_per_day: 5
+  kelly_fraction: 0.10
+  min_ev_threshold: 0.010
+  min_confidence_score: 0.58
+  auto_apply_safe_adjustments: false
+  safe_ev_threshold_bounds: [0.01, 0.03]
+  safe_kelly_fraction_bounds: [0.05, 0.15]
+
+strategy:
+  enabled_market_types:
+    - weather
+    - election
+    - macro
+    - policy
+    - crypto
+  blocked_market_types:
+    - sports
+    - celebrity
+  archetype_priors:
+    weather: 0.53
+    election: 0.54
+    macro: 0.51
+    policy: 0.49
+    default: 0.50
+  fee_bps: 80
+  slippage_bps: 50
+  related_market_kl_threshold: 0.12
+  evidence_defaults:
+    trustworthy_source:
+      p_e_given_h: 0.72
+      p_e_given_not_h: 0.45
+    weak_source:
+      p_e_given_h: 0.56
+      p_e_given_not_h: 0.49
+    contradictory_signal:
+      p_e_given_h: 0.38
+      p_e_given_not_h: 0.61
+    trend_up_strong:
+      p_e_given_h: 0.67
+      p_e_given_not_h: 0.44
+    trend_down_strong:
+      p_e_given_h: 0.40
+      p_e_given_not_h: 0.63
+    volume_confirmation:
+      p_e_given_h: 0.61
+      p_e_given_not_h: 0.47
+    mean_reversion_rebound:
+      p_e_given_h: 0.59
+      p_e_given_not_h: 0.48
+    volatility_expansion:
+      p_e_given_h: 0.48
+      p_e_given_not_h: 0.55
+    breakout_confirmation:
+      p_e_given_h: 0.62
+      p_e_given_not_h: 0.46
+    rsi_bullish:
+      p_e_given_h: 0.60
+      p_e_given_not_h: 0.47
+    rsi_bearish:
+      p_e_given_h: 0.41
+      p_e_given_not_h: 0.60
+    low_quality_noise:
+      p_e_given_h: 0.47
+      p_e_given_not_h: 0.54
+
+telegram:
+  enabled: true
+  poll_commands: true
+  heartbeat_enabled: true
+  summary_every_minutes: 60
+
+runtime:
+  loop_interval_seconds: 20
+  provider_max_retries: 3
+  provider_retry_backoff_seconds: 4
+  safe_mode_after_failures: 3
+  heartbeat_every_cycles: 6
+  no_opportunity_alert_every_cycles: 12
+  learning_refresh_every_cycles: 12
+  recalibration_every_cycles: 24
+  alert_dedupe_seconds: 1800
+  system_alert_dedupe_seconds: 300
+  error_alert_dedupe_seconds: 900
+  signal_alert_min_edge: 0.02
+  signal_alert_min_final_score: 0.58
+  signal_alert_min_trust: 0.52
+
+reentry_experiment:
+  enabled: false
+  min_seconds_since_last_entry: 900
+  min_probability_move_from_last_entry: 0.03
+
+learning:
+  recalibration_min_samples: 20
+  safe_adjustment_step: 0.0025
+  weekly_report_day_utc: 6
+
+training:
+  backtest_db_path: data/backtests.db
+  prediction_horizon_bars: 1
+  calibration_enabled: true
+  calibration_min_samples: 50
+  calibration_base_shrinkage: 0.62
+  bucket_block_calibration_gap: 0.12
+  low_trust_threshold: 0.45
+  high_trust_threshold: 0.68
+  walkforward_bootstrap_enabled: true
+  walkforward_bootstrap_weight: 0.35
+  trailing_probability_buffer: 0.05
+  reentry_cooldown_bars: 3
+  max_pyramid_levels: 3
+  supported_assets:
+    - BTCUSDT
+    - ETHUSDT
+    - ADAUSDT
+  supported_timeframes:
+    - 1m
+    - 5m
+    - 15m
+    - 1h
+  synthetic_probability_mode: ohlcv_proxy_only
+  forbid_live_use_of_synthetic_market_probabilities: true
+
+polymarket:
+  paper_db_path: data/polymarket_paper.db
+  gamma_api_url: https://gamma-api.polymarket.com
+  clob_api_url: https://clob.polymarket.com
+  user_agent: money-bot/0.1 (+https://polymarket.com)
+  fetch_limit: 20
+  min_liquidity: 1000
+  min_volume: 0
+  min_price: 0.05
+  max_price: 0.95
+  max_spread: 0.12
+  min_hours_to_resolution: 2
+  max_hours_to_resolution: 720
+  allowed_categories: []
+  blocked_categories:
+    - sports
+    - celebrity
+  blocked_question_keywords:
+    - daily combo
+    - meme
+    - celebrity
+  active_only: true
+  closed: false
+  use_midpoint_prices: true
+  snapshot_file: ""
+
+repricing:
+  enabled_strategy_slices:
+    - WEATHER
+    - BTC_FAST
+  max_acceptable_spread: 0.12
+  edge_decay_exit_fraction: 0.35
+  timeout_exit_fraction_of_window: 1.25
+  spread_deterioration_exit_multiple: 1.75
+  capture_exit_fraction: 0.70
+  post_capture_edge_floor: 0.01
+  weather:
+    keywords:
+      - weather
+      - temperature
+      - high temperature
+      - temp
+      - forecast
+      - degrees
+      - rain
+      - snow
+    max_time_to_resolution_hours: 72
+    max_opportunity_age_seconds: 14400
+    freshness_half_life_multiple: 1.10
+    min_marketability_score: 0.55
+    min_execution_feasibility_score: 0.50
+    min_opportunity_freshness: 0.35
+    min_edge: 0.018
+    min_ev_net: 0.010
+  btc_fast:
+    keywords:
+      - btc
+      - bitcoin
+    horizon_keywords:
+      - 5m
+      - 15m
+      - 5 min
+      - 15 min
+      - 5-minute
+      - 15-minute
+      - next 5 minutes
+      - next 15 minutes
+    max_time_to_resolution_hours: 6
+    max_opportunity_age_seconds: 600
+    freshness_half_life_multiple: 0.85
+    min_marketability_score: 0.68
+    min_execution_feasibility_score: 0.66
+    paper_min_execution_feasibility_score: 0.56
+    min_opportunity_freshness: 0.70
+    min_edge: 0.016
+    min_ev_net: 0.013
