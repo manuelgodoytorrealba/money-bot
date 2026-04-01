@@ -4,10 +4,11 @@ import json
 from dataclasses import asdict
 from datetime import datetime, timezone
 from pathlib import Path
-from statistics import median
+from statistics import mean, median
 
 from prediction_market_bot.db import Database
 from prediction_market_bot.models.core import DecisionRecord, MarketSnapshot, ReplayTradeOutcome, SignalEvaluation
+from prediction_market_bot.services.latency_execution import LatencyClosedTrade
 
 
 class PerformanceTracker:
@@ -273,6 +274,438 @@ class PerformanceTracker:
                 outcome.expected_value,
             ),
         )
+
+    def record_latency_trade(self, trade: LatencyClosedTrade) -> int:
+        self.db.execute(
+            """
+            INSERT INTO latency_trades (
+                market_id, direction, entry_price, exit_price, edge_at_entry, edge_at_exit,
+                captured_fraction, mfe, mae, time_in_trade_seconds, exit_reason, created_at,
+                slippage_cost, fees_cost, net_pnl, expected_pnl, edge_capture_ratio, latency_advantage_score,
+                is_event_driven, edge_survival_time_ms, asset_symbol, movement_capture,
+                velocity_1s, micro_velocity, velocity_5s, price_acceleration, tick_direction_changes, momentum_strength, momentum_decay_rate, velocity_drop_after_peak, reversal_signal, reversal_strength, trade_quality_score, trade_quality_level, entry_type, is_momentum_trade,
+                profit_per_second, entry_latency_ms, exit_latency_ms, strategy_mode, market_regime, activation_time,
+                entry_time_in_window_seconds, seconds_to_close_at_entry, late_entry_mode
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                trade.market_id,
+                getattr(trade, "direction", ""),
+                getattr(trade, "entry_price", 0.0),
+                getattr(trade, "exit_price", 0.0),
+                getattr(trade, "edge_at_entry", getattr(trade, "entry_edge", 0.0)),
+                trade.edge_at_exit,
+                trade.captured_fraction,
+                trade.mfe,
+                trade.mae,
+                trade.time_in_trade_seconds,
+                getattr(trade, "exit_reason", getattr(trade, "reason", "")),
+                getattr(trade, "closed_at", datetime.now(timezone.utc)).isoformat(),
+                getattr(trade, "slippage_cost", 0.0),
+                getattr(trade, "fees_cost", 0.0),
+                getattr(trade, "net_pnl", 0.0),
+                getattr(trade, "expected_pnl", 0.0),
+                getattr(trade, "edge_capture_ratio", 0.0),
+                getattr(trade, "latency_advantage_score", 0.0),
+                1 if getattr(trade, "is_event_driven", False) else 0,
+                getattr(trade, "edge_survival_time_ms", 0.0),
+                getattr(trade, "asset_symbol", ""),
+                getattr(trade, "movement_capture", 0.0),
+                getattr(trade, "velocity_1s", 0.0),
+                getattr(trade, "micro_velocity", 0.0),
+                getattr(trade, "velocity_5s", 0.0),
+                getattr(trade, "price_acceleration", 0.0),
+                getattr(trade, "tick_direction_changes", 0),
+                getattr(trade, "momentum_strength", 0.0),
+                getattr(trade, "momentum_decay_rate", 0.0),
+                getattr(trade, "velocity_drop_after_peak", 0.0),
+                1 if getattr(trade, "reversal_signal", False) else 0,
+                getattr(trade, "reversal_strength", 0.0),
+                getattr(trade, "trade_quality_score", 0.0),
+                getattr(trade, "trade_quality_level", ""),
+                getattr(trade, "entry_type", ""),
+                1 if getattr(trade, "is_momentum_trade", False) else 0,
+                getattr(trade, "profit_per_second", 0.0),
+                getattr(trade, "entry_latency_ms", 0.0),
+                getattr(trade, "exit_latency_ms", 0.0),
+                getattr(trade, "strategy_mode", "latency_hft"),
+                getattr(trade, "market_regime", ""),
+                getattr(trade, "activation_time", ""),
+                getattr(trade, "entry_time_in_window_seconds", 0.0),
+                getattr(trade, "seconds_to_close_at_entry", 0.0),
+                1 if getattr(trade, "late_entry_mode", False) else 0,
+            ),
+        )
+        row = self.db.fetchone("SELECT COUNT(*) AS n FROM latency_trades")
+        return int(row["n"]) if row is not None else 0
+
+    def compute_latency_metrics(self, strategy_mode: str | None = None) -> dict:
+        if strategy_mode:
+            rows = [dict(row) for row in self.db.fetchall("SELECT * FROM latency_trades WHERE strategy_mode = ? ORDER BY created_at DESC", (strategy_mode,))]
+        else:
+            rows = [dict(row) for row in self.db.fetchall("SELECT * FROM latency_trades ORDER BY created_at DESC")]
+        total_trades = len(rows)
+
+        def _effective_entry_edge(row: dict) -> float:
+            stored = float(row.get("edge_at_entry") or 0.0)
+            if abs(stored) > 1e-12:
+                return stored
+            capture_ratio = float(row.get("edge_capture_ratio") or 0.0)
+            captured_fraction = float(row.get("captured_fraction") or 0.0)
+            if abs(capture_ratio) > 1e-12:
+                return abs(captured_fraction / capture_ratio)
+            return 0.0
+
+        if total_trades == 0:
+            return {
+                "total_trades": 0,
+                "win_rate": 0.0,
+                "avg_captured_fraction": 0.0,
+                "median_captured_fraction": 0.0,
+                "avg_time_in_trade": 0.0,
+                "timeout_rate": 0.0,
+                "convergence_rate": 0.0,
+                "edge_decay_rate": 0.0,
+                "adverse_exit_rate": 0.0,
+                "avg_edge_at_entry": 0.0,
+                "avg_edge_capture_ratio": 0.0,
+                "avg_net_pnl": 0.0,
+                "win_rate_real": 0.0,
+                "avg_slippage": 0.0,
+                "latency_advantage_score": 0.0,
+                "event_trades": 0,
+                "event_avg_pnl": 0.0,
+                "event_capture_ratio": 0.0,
+                "event_timeout_rate": 0.0,
+                "avg_edge_survival_time_ms": 0.0,
+                "avg_movement_capture": 0.0,
+                "avg_profit_per_second": 0.0,
+                "avg_entry_latency_ms": 0.0,
+                "avg_exit_latency_ms": 0.0,
+                "avg_trade_duration": 0.0,
+                "momentum_win_rate": 0.0,
+                "avg_velocity_entry": 0.0,
+                "trades_by_regime": {},
+                "pnl_by_regime": {},
+                "win_rate_by_regime": {},
+                "trades_by_asset": {},
+                "pnl_by_asset": {},
+                "win_rate_by_asset": {},
+                "last_activation_time": "",
+                "trades_after_activation": 0,
+                "pnl_after_activation": 0.0,
+                "momentum_performance": {},
+                "market_type_performance": {},
+                "by_market": {},
+                "recent_trades": [],
+                "pnl_by_entry_timing": {},
+                "win_rate_by_entry_timing": {},
+                "pnl_by_entry_type": {},
+                "win_rate_by_entry_type": {},
+                "pnl_by_reversal": 0.0,
+                "win_rate_reversal": 0.0,
+                "reversal_success_rate": 0.0,
+                "pnl_by_quality": {},
+                "win_rate_by_quality": {},
+                }
+        captured = [float(row["captured_fraction"]) for row in rows]
+        times = [float(row["time_in_trade_seconds"]) for row in rows]
+        edges = [_effective_entry_edge(row) for row in rows]
+        capture_ratios = [float(row["edge_capture_ratio"] or 0.0) for row in rows]
+        net_pnls = [float(row["net_pnl"] or 0.0) for row in rows]
+        slippages = [float(row["slippage_cost"] or 0.0) for row in rows]
+        latency_scores = [float(row["latency_advantage_score"] or 0.0) for row in rows]
+        survival_times = [float(row["edge_survival_time_ms"] or 0.0) for row in rows]
+        movement_captures = [float(row["movement_capture"] or 0.0) for row in rows]
+        profit_per_seconds = [float(row["profit_per_second"] or 0.0) for row in rows]
+        entry_latencies = [float(row["entry_latency_ms"] or 0.0) for row in rows]
+        exit_latencies = [float(row["exit_latency_ms"] or 0.0) for row in rows]
+        event_rows = [row for row in rows if int(row.get("is_event_driven") or 0) == 1]
+        momentum_rows = [row for row in rows if int(row.get("is_momentum_trade") or 0) == 1]
+        reversal_rows = [row for row in rows if str(row.get("entry_type") or "") == "REVERSAL"]
+        activation_rows = [row for row in rows if str(row.get("activation_time") or "").strip()]
+        reason_counts = {
+            "timeout_exit": 0,
+            "convergence_exit": 0,
+            "edge_decay_exit": 0,
+            "adverse_move_exit": 0,
+        }
+        for row in rows:
+            reason = str(row["exit_reason"])
+            if reason in reason_counts:
+                reason_counts[reason] += 1
+        return {
+            "total_trades": total_trades,
+            "win_rate": sum(1 for value in captured if value > 0.0) / total_trades,
+            "avg_captured_fraction": mean(captured),
+            "median_captured_fraction": median(captured),
+            "avg_time_in_trade": mean(times),
+            "timeout_rate": reason_counts["timeout_exit"] / total_trades,
+            "convergence_rate": reason_counts["convergence_exit"] / total_trades,
+            "edge_decay_rate": reason_counts["edge_decay_exit"] / total_trades,
+            "adverse_exit_rate": reason_counts["adverse_move_exit"] / total_trades,
+            "avg_edge_at_entry": mean(edges),
+            "avg_edge_capture_ratio": mean(capture_ratios),
+            "avg_net_pnl": mean(net_pnls),
+            "win_rate_real": sum(1 for value in net_pnls if value > 0.0) / total_trades,
+            "avg_slippage": mean(slippages),
+            "latency_advantage_score": mean(latency_scores),
+            "event_trades": len(event_rows),
+            "event_avg_pnl": mean([float(row["net_pnl"] or 0.0) for row in event_rows]) if event_rows else 0.0,
+            "event_capture_ratio": mean([float(row["edge_capture_ratio"] or 0.0) for row in event_rows]) if event_rows else 0.0,
+            "event_timeout_rate": (
+                sum(1 for row in event_rows if str(row["exit_reason"]) == "timeout_exit") / len(event_rows)
+                if event_rows
+                else 0.0
+            ),
+            "avg_edge_survival_time_ms": mean(survival_times),
+            "avg_movement_capture": mean(movement_captures),
+            "avg_profit_per_second": mean(profit_per_seconds),
+            "avg_entry_latency_ms": mean(entry_latencies),
+            "avg_exit_latency_ms": mean(exit_latencies),
+            "avg_trade_duration": mean(times),
+            "momentum_win_rate": (
+                sum(1 for row in momentum_rows if float(row.get("net_pnl") or 0.0) > 0.0) / len(momentum_rows)
+                if momentum_rows
+                else 0.0
+            ),
+            "avg_velocity_entry": (
+                mean(max(float(row.get("velocity_1s") or 0.0), float(row.get("velocity_5s") or 0.0)) for row in momentum_rows)
+                if momentum_rows
+                else 0.0
+            ),
+            "trades_by_regime": self._trades_by_regime(rows),
+            "pnl_by_regime": self._pnl_by_regime(rows),
+            "win_rate_by_regime": self._win_rate_by_regime(rows),
+            "trades_by_asset": self._trades_by_asset(rows),
+            "pnl_by_asset": self._pnl_by_asset(rows),
+            "win_rate_by_asset": self._win_rate_by_asset(rows),
+            "last_activation_time": str(activation_rows[0].get("activation_time") or "") if activation_rows else "",
+            "trades_after_activation": len(activation_rows),
+            "pnl_after_activation": mean(float(row.get("net_pnl") or 0.0) for row in activation_rows) if activation_rows else 0.0,
+            "momentum_performance": self.compute_momentum_performance(rows=rows),
+            "market_type_performance": self.compute_latency_market_type_performance(rows=rows),
+            "by_market": self.compute_latency_metrics_by_market(rows=rows),
+            "recent_trades": rows[:5],
+            "pnl_by_entry_timing": self._pnl_by_entry_timing(rows),
+            "win_rate_by_entry_timing": self._win_rate_by_entry_timing(rows),
+            "pnl_by_entry_type": self._pnl_by_entry_type(rows),
+            "win_rate_by_entry_type": self._win_rate_by_entry_type(rows),
+            "pnl_by_reversal": mean(float(row.get("net_pnl") or 0.0) for row in reversal_rows) if reversal_rows else 0.0,
+            "win_rate_reversal": (
+                sum(1 for row in reversal_rows if float(row.get("net_pnl") or 0.0) > 0.0) / len(reversal_rows)
+                if reversal_rows
+                else 0.0
+            ),
+            "reversal_success_rate": (
+                sum(1 for row in reversal_rows if float(row.get("movement_capture") or 0.0) > 0.0) / len(reversal_rows)
+                if reversal_rows
+                else 0.0
+            ),
+            "pnl_by_quality": self._pnl_by_quality(rows),
+            "win_rate_by_quality": self._win_rate_by_quality(rows),
+        }
+
+    @staticmethod
+    def _trades_by_regime(rows: list[dict]) -> dict[str, int]:
+        out: dict[str, int] = {}
+        for row in rows:
+            regime = str(row.get("market_regime") or "UNKNOWN")
+            out[regime] = out.get(regime, 0) + 1
+        return out
+
+    @staticmethod
+    def _pnl_by_regime(rows: list[dict]) -> dict[str, float]:
+        grouped: dict[str, list[float]] = {}
+        for row in rows:
+            regime = str(row.get("market_regime") or "UNKNOWN")
+            grouped.setdefault(regime, []).append(float(row.get("net_pnl") or 0.0))
+        return {regime: mean(values) for regime, values in grouped.items()}
+
+    @staticmethod
+    def _win_rate_by_regime(rows: list[dict]) -> dict[str, float]:
+        grouped: dict[str, list[float]] = {}
+        for row in rows:
+            regime = str(row.get("market_regime") or "UNKNOWN")
+            grouped.setdefault(regime, []).append(float(row.get("net_pnl") or 0.0))
+        return {
+            regime: (sum(1 for value in values if value > 0.0) / len(values))
+            for regime, values in grouped.items()
+        }
+
+    @staticmethod
+    def _trades_by_asset(rows: list[dict]) -> dict[str, int]:
+        out: dict[str, int] = {}
+        for row in rows:
+            asset = str(row.get("asset_symbol") or "UNKNOWN")
+            out[asset] = out.get(asset, 0) + 1
+        return out
+
+    @staticmethod
+    def _pnl_by_asset(rows: list[dict]) -> dict[str, float]:
+        grouped: dict[str, list[float]] = {}
+        for row in rows:
+            asset = str(row.get("asset_symbol") or "UNKNOWN")
+            grouped.setdefault(asset, []).append(float(row.get("net_pnl") or 0.0))
+        return {asset: mean(values) for asset, values in grouped.items()}
+
+    @staticmethod
+    def _win_rate_by_asset(rows: list[dict]) -> dict[str, float]:
+        grouped: dict[str, list[float]] = {}
+        for row in rows:
+            asset = str(row.get("asset_symbol") or "UNKNOWN")
+            grouped.setdefault(asset, []).append(float(row.get("net_pnl") or 0.0))
+        return {
+            asset: (sum(1 for value in values if value > 0.0) / len(values))
+            for asset, values in grouped.items()
+        }
+
+    @staticmethod
+    def _entry_timing_label(row: dict) -> str:
+        return "late" if int(row.get("late_entry_mode") or 0) == 1 or float(row.get("seconds_to_close_at_entry") or 0.0) < 60.0 else "early"
+
+    @staticmethod
+    def _entry_type_label(row: dict) -> str:
+        return str(row.get("entry_type") or "UNKNOWN")
+
+    @staticmethod
+    def _quality_label(row: dict) -> str:
+        return str(row.get("trade_quality_level") or "UNKNOWN")
+
+    @classmethod
+    def _pnl_by_entry_timing(cls, rows: list[dict]) -> dict[str, float]:
+        grouped: dict[str, list[float]] = {}
+        for row in rows:
+            label = cls._entry_timing_label(row)
+            grouped.setdefault(label, []).append(float(row.get("net_pnl") or 0.0))
+        return {label: mean(values) for label, values in grouped.items()}
+
+    @classmethod
+    def _win_rate_by_entry_timing(cls, rows: list[dict]) -> dict[str, float]:
+        grouped: dict[str, list[float]] = {}
+        for row in rows:
+            label = cls._entry_timing_label(row)
+            grouped.setdefault(label, []).append(float(row.get("net_pnl") or 0.0))
+        return {
+            label: (sum(1 for value in values if value > 0.0) / len(values))
+            for label, values in grouped.items()
+        }
+
+    @classmethod
+    def _pnl_by_entry_type(cls, rows: list[dict]) -> dict[str, float]:
+        grouped: dict[str, list[float]] = {}
+        for row in rows:
+            label = cls._entry_type_label(row)
+            grouped.setdefault(label, []).append(float(row.get("net_pnl") or 0.0))
+        return {label: mean(values) for label, values in grouped.items()}
+
+    @classmethod
+    def _win_rate_by_entry_type(cls, rows: list[dict]) -> dict[str, float]:
+        grouped: dict[str, list[float]] = {}
+        for row in rows:
+            label = cls._entry_type_label(row)
+            grouped.setdefault(label, []).append(float(row.get("net_pnl") or 0.0))
+        return {
+            label: (sum(1 for value in values if value > 0.0) / len(values))
+            for label, values in grouped.items()
+        }
+
+    @classmethod
+    def _pnl_by_quality(cls, rows: list[dict]) -> dict[str, float]:
+        grouped: dict[str, list[float]] = {}
+        for row in rows:
+            label = cls._quality_label(row)
+            grouped.setdefault(label, []).append(float(row.get("net_pnl") or 0.0))
+        return {label: mean(values) for label, values in grouped.items()}
+
+    @classmethod
+    def _win_rate_by_quality(cls, rows: list[dict]) -> dict[str, float]:
+        grouped: dict[str, list[float]] = {}
+        for row in rows:
+            label = cls._quality_label(row)
+            grouped.setdefault(label, []).append(float(row.get("net_pnl") or 0.0))
+        return {
+            label: (sum(1 for value in values if value > 0.0) / len(values))
+            for label, values in grouped.items()
+        }
+
+    def compute_momentum_performance(self, rows: list[dict] | None = None) -> dict[str, dict]:
+        market_rows = rows or [dict(row) for row in self.db.fetchall("SELECT * FROM latency_trades ORDER BY created_at DESC")]
+        momentum_rows = [row for row in market_rows if int(row.get("is_momentum_trade") or 0) == 1]
+        if not momentum_rows:
+            return {}
+        grouped: dict[str, list[dict]] = {}
+        for row in momentum_rows:
+            asset_symbol = str(row.get("asset_symbol") or "UNKNOWN")
+            grouped.setdefault(asset_symbol, []).append(row)
+        summary: dict[str, dict] = {}
+        for asset_symbol, rows_for_asset in grouped.items():
+            net_pnls = [float(row.get("net_pnl") or 0.0) for row in rows_for_asset]
+            velocities = [
+                max(float(row.get("micro_velocity") or 0.0), float(row.get("velocity_1s") or 0.0), float(row.get("velocity_5s") or 0.0))
+                for row in rows_for_asset
+            ]
+            summary[asset_symbol] = {
+                "trades": len(rows_for_asset),
+                "avg_velocity": mean(velocities),
+                "win_rate": sum(1 for value in net_pnls if value > 0.0) / len(rows_for_asset),
+                "avg_net_pnl": mean(net_pnls),
+                "avg_movement_capture": mean(float(row.get("movement_capture") or 0.0) for row in rows_for_asset),
+            }
+        return summary
+
+    def compute_latency_market_type_performance(self, rows: list[dict] | None = None) -> dict[str, dict]:
+        market_rows = rows or [dict(row) for row in self.db.fetchall("SELECT * FROM latency_trades ORDER BY created_at DESC")]
+        grouped: dict[str, list[dict]] = {}
+        for row in market_rows:
+            asset_symbol = str(row.get("asset_symbol") or "UNKNOWN")
+            grouped.setdefault(asset_symbol, []).append(row)
+        summary: dict[str, dict] = {}
+        for asset_symbol, rows_for_asset in grouped.items():
+            summary[asset_symbol] = {
+                "trades": len(rows_for_asset),
+                "avg_net_pnl": mean(float(row.get("net_pnl") or 0.0) for row in rows_for_asset),
+                "avg_movement_capture": mean(float(row.get("movement_capture") or 0.0) for row in rows_for_asset),
+            }
+        return summary
+
+    def compute_latency_metrics_by_market(self, rows: list[dict] | None = None) -> dict[str, dict]:
+        market_rows = rows or [dict(row) for row in self.db.fetchall("SELECT * FROM latency_trades ORDER BY created_at DESC")]
+
+        def _effective_entry_edge(row: dict) -> float:
+            stored = float(row.get("edge_at_entry") or 0.0)
+            if abs(stored) > 1e-12:
+                return stored
+            capture_ratio = float(row.get("edge_capture_ratio") or 0.0)
+            captured_fraction = float(row.get("captured_fraction") or 0.0)
+            if abs(capture_ratio) > 1e-12:
+                return abs(captured_fraction / capture_ratio)
+            return 0.0
+
+        grouped: dict[str, list[dict]] = {}
+        for row in market_rows:
+            market_id = str(row.get("market_id") or "")
+            if not market_id:
+                continue
+            grouped.setdefault(market_id, []).append(row)
+
+        summary: dict[str, dict] = {}
+        for market_id, rows_for_market in grouped.items():
+            trade_count = len(rows_for_market)
+            if trade_count == 0:
+                continue
+            timeout_count = sum(1 for row in rows_for_market if str(row.get("exit_reason") or "") == "timeout_exit")
+            capture_ratios = [float(row.get("edge_capture_ratio") or 0.0) for row in rows_for_market]
+            net_pnls = [float(row.get("net_pnl") or 0.0) for row in rows_for_market]
+            summary[market_id] = {
+                "trades_count": trade_count,
+                "avg_net_pnl": mean(net_pnls),
+                "timeout_rate": timeout_count / trade_count,
+                "capture_ratio": mean(capture_ratios),
+                "avg_edge_at_entry": mean(_effective_entry_edge(row) for row in rows_for_market),
+                "last_trade_at": str(rows_for_market[0].get("created_at") or ""),
+            }
+        return summary
 
     def summarize_status(self) -> dict:
         positions = self.db.fetchall("SELECT * FROM positions ORDER BY opened_at DESC")

@@ -3,6 +3,7 @@ from __future__ import annotations
 import tempfile
 from pathlib import Path
 from statistics import mean
+from collections import Counter
 
 from prediction_market_bot.db import Database
 from prediction_market_bot.models.core import MarketSnapshot
@@ -65,6 +66,10 @@ class ManualReviewService:
         )
         records: list[dict] = []
         filtered_non_target_universe = 0
+        gate_reasons: Counter[str] = Counter()
+        rationales: Counter[str] = Counter()
+        reviewed_by_slice: Counter[str] = Counter()
+        entered_by_slice: Counter[str] = Counter()
         by_id = {snapshot.market_id: snapshot for snapshot in snapshots}
         for snapshot in snapshots:
             strategy_slice = repricing.strategy_slice(snapshot)
@@ -126,6 +131,11 @@ class ManualReviewService:
                 continue
             scale_allowed = decision.action == DecisionAction.SCALE_IN
             scale_requested = decision.scale_factor > 1.0
+            gate_reasons[decision.entry_gate_reason or "unknown"] += 1
+            rationales[decision.rationale or "unknown"] += 1
+            reviewed_by_slice[decision.strategy_slice] += 1
+            if order is not None:
+                entered_by_slice[decision.strategy_slice] += 1
             records.append(
                 {
                     "market_id": snapshot.market_id,
@@ -175,6 +185,10 @@ class ManualReviewService:
             "entered_count": sum(1 for record in records if not record["out_of_universe"] and record["entered"]),
             "rejected_count": sum(1 for record in records if not record["out_of_universe"] and record["decision"] == DecisionAction.REJECT.value),
             "filtered_non_target_universe": filtered_non_target_universe,
+            "gate_reasons": dict(gate_reasons.most_common()),
+            "rationales": dict(rationales.most_common()),
+            "reviewed_by_slice": dict(reviewed_by_slice),
+            "entered_by_slice": dict(entered_by_slice),
             "avg_probability_trust_score": mean(
                 record["probability_trust_score"]
                 for record in records
@@ -195,6 +209,9 @@ class ManualReviewService:
                 f"rejected={summary['rejected_count']} filtered_non_target_universe={summary['filtered_non_target_universe']} "
                 f"avg_trust={summary['avg_probability_trust_score']:.4f}"
             ),
+            f"gate_reasons={summary.get('gate_reasons', {})}",
+            f"rationales={summary.get('rationales', {})}",
+            f"reviewed_by_slice={summary.get('reviewed_by_slice', {})} entered_by_slice={summary.get('entered_by_slice', {})}",
             "",
         ]
         for index, record in enumerate(records, start=1):
@@ -236,16 +253,24 @@ class ManualReviewService:
 
 def render_source_diagnostics(
     data_source: str,
+    raw_markets_loaded: int,
     markets_fetched: int,
     markets_filtered_out: int,
     filtered_reasons: dict[str, int],
+    candidate_by_slice: dict[str, int] | None = None,
+    surviving_by_slice: dict[str, int] | None = None,
     errors: list[str] | None = None,
 ) -> str:
     lines = [
         f"data_source={data_source}",
+        f"candidate_markets_fetched={raw_markets_loaded}",
         f"markets_fetched={markets_fetched}",
         f"markets_filtered_out={markets_filtered_out}",
     ]
+    if candidate_by_slice is not None:
+        lines.append(f"candidate_by_slice={candidate_by_slice}")
+    if surviving_by_slice is not None:
+        lines.append(f"slice_candidates_surviving_first_pass={surviving_by_slice}")
     for reason, count in sorted(filtered_reasons.items()):
         lines.append(f"{reason}={count}")
     for error in errors or []:

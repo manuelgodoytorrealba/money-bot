@@ -102,6 +102,7 @@ class TestRuntimeServer(unittest.TestCase):
             self.assertEqual(cycle["status"], "ok")
             self.assertGreaterEqual(int(cycle["markets_reviewed"]), 1)
             self.assertIn("filtered_non_target_universe", str(cycle["summary_json"]))
+            self.assertIn("gate_reasons", str(cycle["summary_json"]))
             self.assertIsNotNone(db.fetchone("SELECT * FROM paper_market_state LIMIT 1"))
             db.close()
 
@@ -375,6 +376,19 @@ class TestRuntimeServer(unittest.TestCase):
         self.assertIn("BTC", message)
         self.assertIn("LONG", message)
         self.assertIn("edge 0.060", message)
+
+    def test_no_opportunity_message_contains_gate_diagnostics(self) -> None:
+        summary = {
+            "markets_reviewed": 3,
+            "filtered_non_target_universe": 17,
+            "reviewed_by_slice": {"BTC_FAST": 2, "WEATHER": 1},
+            "gate_reasons": {"low_execution_feasibility_btc_fast": 2, "stale_weather_opportunity": 1},
+            "rationales": {"low_execution_feasibility_btc_fast": 2, "stale_weather_opportunity": 1},
+        }
+        message = PolymarketRuntimeService._format_no_opportunity(summary)
+        self.assertIn("🟡 Sin entradas", message)
+        self.assertIn("low_execution_feasibility_btc_fast", message)
+        self.assertIn("WEATHER", message)
 
     def test_mark_to_market_uses_latest_db_state_for_existing_positions(self) -> None:
         with tempfile.TemporaryDirectory() as tmp_dir:

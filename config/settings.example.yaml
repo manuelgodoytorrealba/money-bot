@@ -139,6 +139,8 @@ polymarket:
   clob_api_url: https://clob.polymarket.com
   user_agent: money-bot/0.1 (+https://polymarket.com)
   fetch_limit: 20
+  live_fetch_multiplier: 8
+  live_max_fetch_limit: 240
   min_liquidity: 1000
   min_volume: 0
   min_price: 0.05
@@ -205,7 +207,72 @@ repricing:
     freshness_half_life_multiple: 0.85
     min_marketability_score: 0.68
     min_execution_feasibility_score: 0.66
-    paper_min_execution_feasibility_score: 0.56
+    paper_min_execution_feasibility_score: 0.52
     min_opportunity_freshness: 0.70
+    paper_min_opportunity_freshness: 0.58
     min_edge: 0.016
     min_ev_net: 0.013
+    paper_min_ev_net: 0.011
+
+latency:
+  entry_edge_threshold: 0.025
+  min_edge_latency_net: 0.020
+  spread_buffer_fraction: 0.35
+  base_cost_buffer: 0.005
+  max_spread: 0.03
+  min_horizon_minutes: 1
+  max_horizon_minutes: 15
+  min_time_to_resolution_seconds: 60
+  max_time_to_resolution_seconds: 900
+  min_execution_feasibility: 0.60
+  close_threshold: 0.010
+  edge_decay_fraction: 0.35
+  adverse_move_threshold: 0.020
+  fixed_size_fraction: 0.002
+
+latency_hft:
+  min_edge_latency_net: 0.020
+  max_spread: 0.030
+  spread_buffer_fraction: 0.30
+  base_cost_buffer: 0.004
+  inventory_skew: 0.015
+  min_execution_feasibility: 0.55
+  min_liquidity_size: 50.0
+  close_threshold: 0.008
+  edge_decay_fraction: 0.35
+  adverse_move_threshold: 0.015
+  fixed_size_fraction: 0.002
+  max_open_positions: 1
+  max_consecutive_losses: 3
+  max_drawdown_capture: -0.75
+  market_penalty_cooldown_seconds: 21600
+  market_penalty_min_trades: 3
+  market_penalty_max_avg_net_pnl: 0.0
+  market_penalty_min_timeout_rate: 0.80
+  market_penalty_max_capture_ratio: 0.0
+  macro_min_velocity: 0.0008
+  macro_min_confidence: 0.55
+  event_min_macro_confidence: 0.60
+  momentum_min_velocity_1s: 0.00015
+  momentum_min_velocity_5s: 0.00030
+  momentum_min_strength: 0.25
+
+momentum_scalping:
+  max_trade_duration_seconds: 30
+  profit_target_probability: 0.003
+  min_velocity_1s: 0.00015
+  late_entry_seconds_to_close: 60
+  late_entry_min_velocity_1s: 0.000225
+  late_entry_min_velocity_5s: 0.00045
+  late_entry_min_strength: 0.40
+  late_entry_max_spread: 0.02
+  late_entry_max_trade_duration_seconds: 12
+  early_entry_min_strength: 0.12
+  early_entry_max_spread: 0.02
+  early_entry_max_tick_direction_changes: 1
+  reversal_min_prior_velocity_1s: 0.00025
+  reversal_min_decay_rate: 0.30
+  reversal_min_strength: 0.30
+  reversal_max_spread: 0.02
+  trade_quality_threshold: 0.45
+  min_strength: 0.25

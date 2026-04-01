@@ -1,0 +1,76 @@
+#!/bin/zsh
+set -euo pipefail
+
+REPO_DIR="/Users/brain/Desarrollos/money-bot"
+PYTHON_BIN="$REPO_DIR/.venv/bin/python"
+MAIN_PY="$REPO_DIR/main.py"
+LOG_FILE="$REPO_DIR/logs/app.log"
+
+if [[ ! -x "$PYTHON_BIN" ]]; then
+  echo "Money Bot: no encuentro el Python del entorno en $PYTHON_BIN"
+  echo "Activa o crea la .venv antes de usar estos comandos."
+  exit 1
+fi
+
+run_cmd() {
+  echo ""
+  echo "Money Bot"
+  echo "repo: $REPO_DIR"
+  echo "cmd: $*"
+  echo ""
+  cd "$REPO_DIR"
+  "$@"
+}
+
+case "${1:-help}" in
+  repo)
+    echo "$REPO_DIR"
+    ;;
+  inspect)
+    run_cmd "$PYTHON_BIN" "$MAIN_PY" latency-inspect --limit 50 --top 5
+    ;;
+  run)
+    run_cmd "$PYTHON_BIN" "$MAIN_PY" latency-hft-paper --duration-seconds 300 --warmup-seconds 0.5 --debug-discovery
+    ;;
+  status)
+    run_cmd "$PYTHON_BIN" "$MAIN_PY" latency-status
+    ;;
+  debug)
+    run_cmd "$PYTHON_BIN" "$MAIN_PY" latency-hft-paper --duration-seconds 10 --warmup-seconds 0.5 --debug-discovery
+    ;;
+  tail)
+    if [[ -f "$LOG_FILE" ]]; then
+      echo ""
+      echo "Money Bot"
+      echo "siguiendo log: $LOG_FILE"
+      echo ""
+      exec tail -f "$LOG_FILE"
+    fi
+    echo "Money Bot: no existe $LOG_FILE"
+    echo "El log recomendado es logs/app.log. Lanza primero bot-run o bot-debug."
+    exit 1
+    ;;
+  loop)
+    "$0" inspect
+    "$0" run
+    "$0" status
+    ;;
+  help|--help|-h|"")
+    cat <<'EOF'
+Comandos rápidos de Money Bot
+
+  moneybot      -> entra al repo
+  bot-inspect   -> scanner rápido de señales
+  bot-run       -> paper HFT durante 5 minutos
+  bot-status    -> métricas de latency
+  bot-debug     -> paper HFT corto con debug
+  bot-tail      -> sigue logs/app.log
+  bot-loop      -> inspect + run + status
+EOF
+    ;;
+  *)
+    echo "Money Bot: comando no reconocido: $1"
+    echo "Usa: $0 help"
+    exit 1
+    ;;
+esac

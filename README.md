@@ -64,6 +64,31 @@ Un ciclo de paper review sin loop:
 python3 main.py polymarket-paper --limit 10
 ```
 
+## Comandos rápidos
+
+Si usas `zsh` en macOS, puedes cargar comandos cortos para operar sin recordar rutas largas.
+
+Instalación:
+
+```bash
+echo 'source /Users/brain/Desarrollos/money-bot/scripts/moneybot.zsh' >> ~/.zshrc
+source ~/.zshrc
+```
+
+Comandos disponibles:
+
+- `moneybot`
+- `bot-inspect`
+- `bot-run`
+- `bot-status`
+- `bot-debug`
+- `bot-tail`
+- `bot-loop`
+
+Guía corta:
+
+- [OPERAR.md](/Users/brain/Desarrollos/money-bot/OPERAR.md)
+
 ## Configuración
 
 1. Crear entorno:

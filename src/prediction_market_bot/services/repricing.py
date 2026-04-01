@@ -29,7 +29,12 @@ class RepricingCaptureEngine:
         opportunity_age_seconds = max(0.0, (now - snapshot.timestamp).total_seconds())
         strategy_slice = self.strategy_slice(snapshot)
         marketability = self.marketability_score(snapshot)
-        execution = self.execution_feasibility_score(snapshot, signal, edge)
+        execution = self.execution_feasibility_score(
+            snapshot,
+            signal,
+            edge,
+            reference_time=now,
+        )
         if strategy_slice == "WEATHER":
             expected_window = max(20.0 * 60.0, min(time_hours * 3600.0 * 0.40, 6.0 * 3600.0))
             expected_magnitude = max(0.008, min(0.090, abs(edge) * 0.90 + spread * 0.80))
@@ -127,11 +132,18 @@ class RepricingCaptureEngine:
         score = (0.40 * liquidity_score) + (0.35 * spread_score) + (0.25 * volatility_score)
         return max(0.0, min(1.0, score))
 
-    def execution_feasibility_score(self, snapshot: MarketSnapshot, signal: SignalEvaluation, edge: float) -> float:
+    def execution_feasibility_score(
+        self,
+        snapshot: MarketSnapshot,
+        signal: SignalEvaluation,
+        edge: float,
+        reference_time: datetime | None = None,
+    ) -> float:
         feature_data = snapshot.metadata.get("feature_vector", {})
         relative_volume = float(feature_data.get("relative_volume_20", 1.0))
         spread = float(snapshot.metadata.get("spread_estimate", 0.0))
-        age_seconds = max(0.0, (datetime.now(timezone.utc) - snapshot.timestamp).total_seconds())
+        age_anchor = reference_time or datetime.now(timezone.utc)
+        age_seconds = max(0.0, (age_anchor - snapshot.timestamp).total_seconds())
         age_penalty = min(0.42, age_seconds / 1500.0)
         spread_penalty = min(0.45, spread / 0.09)
         score = (
@@ -175,18 +187,24 @@ class RepricingCaptureEngine:
         execution: float,
         freshness: float,
     ) -> str:
-        if marketability < float(self.btc_fast.get("min_marketability_score", 0.62)):
-            return "low_marketability_btc_fast"
+        min_marketability = float(self.btc_fast.get("min_marketability_score", 0.62))
         min_execution = float(self.btc_fast.get("min_execution_feasibility_score", 0.62))
+        min_freshness = float(self.btc_fast.get("min_opportunity_freshness", 0.55))
+        min_ev_net = float(self.btc_fast.get("min_ev_net", 0.010))
         if self.mode == "paper":
+            min_marketability = float(self.btc_fast.get("paper_min_marketability_score", min_marketability))
             min_execution = float(self.btc_fast.get("paper_min_execution_feasibility_score", min_execution))
+            min_freshness = float(self.btc_fast.get("paper_min_opportunity_freshness", min_freshness))
+            min_ev_net = float(self.btc_fast.get("paper_min_ev_net", min_ev_net))
+        if marketability < min_marketability:
+            return "low_marketability_btc_fast"
         if execution < min_execution:
             return "low_execution_feasibility_btc_fast"
-        if freshness < float(self.btc_fast.get("min_opportunity_freshness", 0.55)):
+        if freshness < min_freshness:
             return "stale_btc_fast_opportunity"
         if abs(edge) < float(self.btc_fast.get("min_edge", 0.012)):
             return "repricing_too_small_btc_fast"
-        if ev_net < float(self.btc_fast.get("min_ev_net", 0.010)):
+        if ev_net < min_ev_net:
             return "ev_too_small_btc_fast"
         return "repricing_checks_passed"
 

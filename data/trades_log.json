@@ -31128,5 +31128,3955 @@
     "timestamp": "2026-03-30T14:31:00+00:00",
     "pnl": 0.0,
     "final_score": 0.7975890361939798
+  },
+  {
+    "market_id": "slice-0",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:29:12.148983+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "slice-1",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:29:12.148983+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "slice-2",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:29:12.148983+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "slice-3",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:29:12.148983+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "mkt:btc-next-15-minutes",
+    "model_probability": 0.61260600704,
+    "market_probability": 0.7,
+    "edge": -0.08739399295999994,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:29:12.254597+00:00",
+    "pnl": 0.0,
+    "final_score": 0.49521201408000015
+  },
+  {
+    "market_id": "mkt:celebrity-meme-coin",
+    "model_probability": 0.40096098176,
+    "market_probability": 0.2,
+    "edge": 0.20096098176,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:29:12.300886+00:00",
+    "pnl": 0.0,
+    "final_score": 0.8700000000000001
+  },
+  {
+    "market_id": "mkt:test",
+    "model_probability": 0.55,
+    "market_probability": 0.5,
+    "edge": 0.05,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:29:12.329481+00:00",
+    "pnl": 0.0,
+    "final_score": 0.0
+  },
+  {
+    "market_id": "polymarket:test-enter",
+    "model_probability": 0.47778405584,
+    "market_probability": 0.39,
+    "edge": 0.08778405583999999,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:29:12.424094+00:00",
+    "pnl": 0.0,
+    "final_score": 0.84556811168
+  },
+  {
+    "market_id": "polymarket:test-enter",
+    "model_probability": 0.4783828649096,
+    "market_probability": 0.39,
+    "edge": 0.08838286490960001,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:29:12.424094+00:00",
+    "pnl": 0.0,
+    "final_score": 0.8400657298192001
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "slice-0",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:32:57.749416+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "slice-1",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:32:57.749416+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "slice-2",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:32:57.749416+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "slice-3",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:32:57.749416+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "mkt:btc-next-15-minutes",
+    "model_probability": 0.61260600704,
+    "market_probability": 0.7,
+    "edge": -0.08739399295999994,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:32:57.845468+00:00",
+    "pnl": 0.0,
+    "final_score": 0.49521201408000015
+  },
+  {
+    "market_id": "mkt:celebrity-meme-coin",
+    "model_probability": 0.40096098176,
+    "market_probability": 0.2,
+    "edge": 0.20096098176,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:32:57.890774+00:00",
+    "pnl": 0.0,
+    "final_score": 0.8700000000000001
+  },
+  {
+    "market_id": "mkt:test",
+    "model_probability": 0.55,
+    "market_probability": 0.5,
+    "edge": 0.05,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:32:57.920766+00:00",
+    "pnl": 0.0,
+    "final_score": 0.0
+  },
+  {
+    "market_id": "polymarket:test-enter",
+    "model_probability": 0.47778405584,
+    "market_probability": 0.39,
+    "edge": 0.08778405583999999,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:32:58.021657+00:00",
+    "pnl": 0.0,
+    "final_score": 0.84556811168
+  },
+  {
+    "market_id": "polymarket:test-enter",
+    "model_probability": 0.4783828649096,
+    "market_probability": 0.39,
+    "edge": 0.08838286490960001,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:32:58.021657+00:00",
+    "pnl": 0.0,
+    "final_score": 0.8400657298192001
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "slice-0",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:33:19.955134+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "slice-1",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:33:19.955134+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "slice-2",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:33:19.955134+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "slice-3",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:33:19.955134+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "mkt:btc-next-15-minutes",
+    "model_probability": 0.61260600704,
+    "market_probability": 0.7,
+    "edge": -0.08739399295999994,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:33:20.053589+00:00",
+    "pnl": 0.0,
+    "final_score": 0.49521201408000015
+  },
+  {
+    "market_id": "mkt:celebrity-meme-coin",
+    "model_probability": 0.40096098176,
+    "market_probability": 0.2,
+    "edge": 0.20096098176,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:33:20.099624+00:00",
+    "pnl": 0.0,
+    "final_score": 0.8700000000000001
+  },
+  {
+    "market_id": "mkt:test",
+    "model_probability": 0.55,
+    "market_probability": 0.5,
+    "edge": 0.05,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:33:20.129884+00:00",
+    "pnl": 0.0,
+    "final_score": 0.0
+  },
+  {
+    "market_id": "polymarket:test-enter",
+    "model_probability": 0.47778405584,
+    "market_probability": 0.39,
+    "edge": 0.08778405583999999,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:33:20.235800+00:00",
+    "pnl": 0.0,
+    "final_score": 0.84556811168
+  },
+  {
+    "market_id": "polymarket:test-enter",
+    "model_probability": 0.4783828649096,
+    "market_probability": 0.39,
+    "edge": 0.08838286490960001,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:33:20.235800+00:00",
+    "pnl": 0.0,
+    "final_score": 0.8400657298192001
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "slice-0",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:34:56.849116+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "slice-1",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:34:56.849116+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "slice-2",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:34:56.849116+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "slice-3",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:34:56.849116+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "mkt:btc-next-15-minutes",
+    "model_probability": 0.61260600704,
+    "market_probability": 0.7,
+    "edge": -0.08739399295999994,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:34:56.952557+00:00",
+    "pnl": 0.0,
+    "final_score": 0.49521201408000015
+  },
+  {
+    "market_id": "mkt:celebrity-meme-coin",
+    "model_probability": 0.40096098176,
+    "market_probability": 0.2,
+    "edge": 0.20096098176,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:34:56.995404+00:00",
+    "pnl": 0.0,
+    "final_score": 0.8700000000000001
+  },
+  {
+    "market_id": "mkt:test",
+    "model_probability": 0.55,
+    "market_probability": 0.5,
+    "edge": 0.05,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:34:57.023427+00:00",
+    "pnl": 0.0,
+    "final_score": 0.0
+  },
+  {
+    "market_id": "polymarket:test-enter",
+    "model_probability": 0.47778405584,
+    "market_probability": 0.39,
+    "edge": 0.08778405583999999,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:34:57.116582+00:00",
+    "pnl": 0.0,
+    "final_score": 0.84556811168
+  },
+  {
+    "market_id": "polymarket:test-enter",
+    "model_probability": 0.4783828649096,
+    "market_probability": 0.39,
+    "edge": 0.08838286490960001,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:34:57.116582+00:00",
+    "pnl": 0.0,
+    "final_score": 0.8400657298192001
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "slice-0",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:41:13.603547+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "slice-1",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:41:13.603547+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "slice-2",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:41:13.603547+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "slice-3",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:41:13.603547+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "mkt:btc-next-15-minutes",
+    "model_probability": 0.61260600704,
+    "market_probability": 0.7,
+    "edge": -0.08739399295999994,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:41:13.694013+00:00",
+    "pnl": 0.0,
+    "final_score": 0.49521201408000015
+  },
+  {
+    "market_id": "mkt:celebrity-meme-coin",
+    "model_probability": 0.40096098176,
+    "market_probability": 0.2,
+    "edge": 0.20096098176,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:41:13.736701+00:00",
+    "pnl": 0.0,
+    "final_score": 0.8700000000000001
+  },
+  {
+    "market_id": "mkt:test",
+    "model_probability": 0.55,
+    "market_probability": 0.5,
+    "edge": 0.05,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:41:13.766028+00:00",
+    "pnl": 0.0,
+    "final_score": 0.0
+  },
+  {
+    "market_id": "polymarket:test-enter",
+    "model_probability": 0.47778405584,
+    "market_probability": 0.39,
+    "edge": 0.08778405583999999,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:41:13.860106+00:00",
+    "pnl": 0.0,
+    "final_score": 0.84556811168
+  },
+  {
+    "market_id": "polymarket:test-enter",
+    "model_probability": 0.4783828649096,
+    "market_probability": 0.39,
+    "edge": 0.08838286490960001,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:41:13.860106+00:00",
+    "pnl": 0.0,
+    "final_score": 0.8400657298192001
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "slice-0",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:47:06.425621+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "slice-1",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:47:06.425621+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "slice-2",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:47:06.425621+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "slice-3",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:47:06.425621+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "mkt:btc-next-15-minutes",
+    "model_probability": 0.61260600704,
+    "market_probability": 0.7,
+    "edge": -0.08739399295999994,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:47:06.529301+00:00",
+    "pnl": 0.0,
+    "final_score": 0.49521201408000015
+  },
+  {
+    "market_id": "mkt:celebrity-meme-coin",
+    "model_probability": 0.40096098176,
+    "market_probability": 0.2,
+    "edge": 0.20096098176,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:47:06.571974+00:00",
+    "pnl": 0.0,
+    "final_score": 0.8700000000000001
+  },
+  {
+    "market_id": "mkt:test",
+    "model_probability": 0.55,
+    "market_probability": 0.5,
+    "edge": 0.05,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:47:06.600128+00:00",
+    "pnl": 0.0,
+    "final_score": 0.0
+  },
+  {
+    "market_id": "polymarket:test-enter",
+    "model_probability": 0.47778405584,
+    "market_probability": 0.39,
+    "edge": 0.08778405583999999,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:47:06.693627+00:00",
+    "pnl": 0.0,
+    "final_score": 0.84556811168
+  },
+  {
+    "market_id": "polymarket:test-enter",
+    "model_probability": 0.4783828649096,
+    "market_probability": 0.39,
+    "edge": 0.08838286490960001,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:47:06.693627+00:00",
+    "pnl": 0.0,
+    "final_score": 0.8400657298192001
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "slice-0",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:47:52.565532+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "slice-1",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:47:52.565532+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "slice-2",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:47:52.565532+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "slice-3",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:47:52.565532+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "mkt:btc-next-15-minutes",
+    "model_probability": 0.61260600704,
+    "market_probability": 0.7,
+    "edge": -0.08739399295999994,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:47:52.672375+00:00",
+    "pnl": 0.0,
+    "final_score": 0.49521201408000015
+  },
+  {
+    "market_id": "mkt:celebrity-meme-coin",
+    "model_probability": 0.40096098176,
+    "market_probability": 0.2,
+    "edge": 0.20096098176,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:47:52.719906+00:00",
+    "pnl": 0.0,
+    "final_score": 0.8700000000000001
+  },
+  {
+    "market_id": "mkt:test",
+    "model_probability": 0.55,
+    "market_probability": 0.5,
+    "edge": 0.05,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:47:52.749859+00:00",
+    "pnl": 0.0,
+    "final_score": 0.0
+  },
+  {
+    "market_id": "polymarket:test-enter",
+    "model_probability": 0.47778405584,
+    "market_probability": 0.39,
+    "edge": 0.08778405583999999,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:47:52.848932+00:00",
+    "pnl": 0.0,
+    "final_score": 0.84556811168
+  },
+  {
+    "market_id": "polymarket:test-enter",
+    "model_probability": 0.4783828649096,
+    "market_probability": 0.39,
+    "edge": 0.08838286490960001,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:47:52.848932+00:00",
+    "pnl": 0.0,
+    "final_score": 0.8400657298192001
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "slice-0",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:52:03.401262+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "slice-1",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:52:03.401262+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "slice-2",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:52:03.401262+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "slice-3",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:52:03.401262+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "mkt:btc-next-15-minutes",
+    "model_probability": 0.61260600704,
+    "market_probability": 0.7,
+    "edge": -0.08739399295999994,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:52:03.511155+00:00",
+    "pnl": 0.0,
+    "final_score": 0.49521201408000015
+  },
+  {
+    "market_id": "mkt:celebrity-meme-coin",
+    "model_probability": 0.40096098176,
+    "market_probability": 0.2,
+    "edge": 0.20096098176,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:52:03.556306+00:00",
+    "pnl": 0.0,
+    "final_score": 0.8700000000000001
+  },
+  {
+    "market_id": "mkt:test",
+    "model_probability": 0.55,
+    "market_probability": 0.5,
+    "edge": 0.05,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:52:03.586620+00:00",
+    "pnl": 0.0,
+    "final_score": 0.0
+  },
+  {
+    "market_id": "polymarket:test-enter",
+    "model_probability": 0.47778405584,
+    "market_probability": 0.39,
+    "edge": 0.08778405583999999,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:52:03.686082+00:00",
+    "pnl": 0.0,
+    "final_score": 0.84556811168
+  },
+  {
+    "market_id": "polymarket:test-enter",
+    "model_probability": 0.4783828649096,
+    "market_probability": 0.39,
+    "edge": 0.08838286490960001,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:52:03.686082+00:00",
+    "pnl": 0.0,
+    "final_score": 0.8400657298192001
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "slice-0",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:53:46.144694+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "slice-1",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:53:46.144694+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "slice-2",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:53:46.144694+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "slice-3",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:53:46.144694+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "mkt:btc-next-15-minutes",
+    "model_probability": 0.61260600704,
+    "market_probability": 0.7,
+    "edge": -0.08739399295999994,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:53:46.254847+00:00",
+    "pnl": 0.0,
+    "final_score": 0.49521201408000015
+  },
+  {
+    "market_id": "mkt:celebrity-meme-coin",
+    "model_probability": 0.40096098176,
+    "market_probability": 0.2,
+    "edge": 0.20096098176,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:53:46.298135+00:00",
+    "pnl": 0.0,
+    "final_score": 0.8700000000000001
+  },
+  {
+    "market_id": "mkt:test",
+    "model_probability": 0.55,
+    "market_probability": 0.5,
+    "edge": 0.05,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:53:46.326778+00:00",
+    "pnl": 0.0,
+    "final_score": 0.0
+  },
+  {
+    "market_id": "polymarket:test-enter",
+    "model_probability": 0.47778405584,
+    "market_probability": 0.39,
+    "edge": 0.08778405583999999,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:53:46.420073+00:00",
+    "pnl": 0.0,
+    "final_score": 0.84556811168
+  },
+  {
+    "market_id": "polymarket:test-enter",
+    "model_probability": 0.4783828649096,
+    "market_probability": 0.39,
+    "edge": 0.08838286490960001,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:53:46.420073+00:00",
+    "pnl": 0.0,
+    "final_score": 0.8400657298192001
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "slice-0",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T01:06:21.164564+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "slice-1",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T01:06:21.164564+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "slice-2",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T01:06:21.164564+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "slice-3",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T01:06:21.164564+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "mkt:btc-next-15-minutes",
+    "model_probability": 0.61260600704,
+    "market_probability": 0.7,
+    "edge": -0.08739399295999994,
+    "decision": "reject",
+    "timestamp": "2026-04-01T01:06:21.271257+00:00",
+    "pnl": 0.0,
+    "final_score": 0.49521201408000015
+  },
+  {
+    "market_id": "mkt:celebrity-meme-coin",
+    "model_probability": 0.40096098176,
+    "market_probability": 0.2,
+    "edge": 0.20096098176,
+    "decision": "reject",
+    "timestamp": "2026-04-01T01:06:21.314241+00:00",
+    "pnl": 0.0,
+    "final_score": 0.8700000000000001
+  },
+  {
+    "market_id": "mkt:test",
+    "model_probability": 0.55,
+    "market_probability": 0.5,
+    "edge": 0.05,
+    "decision": "reject",
+    "timestamp": "2026-04-01T01:06:21.342765+00:00",
+    "pnl": 0.0,
+    "final_score": 0.0
+  },
+  {
+    "market_id": "polymarket:test-enter",
+    "model_probability": 0.47778405584,
+    "market_probability": 0.39,
+    "edge": 0.08778405583999999,
+    "decision": "reject",
+    "timestamp": "2026-04-01T01:06:21.438389+00:00",
+    "pnl": 0.0,
+    "final_score": 0.84556811168
+  },
+  {
+    "market_id": "polymarket:test-enter",
+    "model_probability": 0.4783828649096,
+    "market_probability": 0.39,
+    "edge": 0.08838286490960001,
+    "decision": "reject",
+    "timestamp": "2026-04-01T01:06:21.438389+00:00",
+    "pnl": 0.0,
+    "final_score": 0.8400657298192001
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "slice-0",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T01:13:05.819011+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "slice-1",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T01:13:05.819011+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "slice-2",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T01:13:05.819011+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "slice-3",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T01:13:05.819011+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "mkt:btc-next-15-minutes",
+    "model_probability": 0.61260600704,
+    "market_probability": 0.7,
+    "edge": -0.08739399295999994,
+    "decision": "reject",
+    "timestamp": "2026-04-01T01:13:05.927907+00:00",
+    "pnl": 0.0,
+    "final_score": 0.49521201408000015
+  },
+  {
+    "market_id": "mkt:celebrity-meme-coin",
+    "model_probability": 0.40096098176,
+    "market_probability": 0.2,
+    "edge": 0.20096098176,
+    "decision": "reject",
+    "timestamp": "2026-04-01T01:13:05.971299+00:00",
+    "pnl": 0.0,
+    "final_score": 0.8700000000000001
+  },
+  {
+    "market_id": "mkt:test",
+    "model_probability": 0.55,
+    "market_probability": 0.5,
+    "edge": 0.05,
+    "decision": "reject",
+    "timestamp": "2026-04-01T01:13:06.000832+00:00",
+    "pnl": 0.0,
+    "final_score": 0.0
+  },
+  {
+    "market_id": "polymarket:test-enter",
+    "model_probability": 0.47778405584,
+    "market_probability": 0.39,
+    "edge": 0.08778405583999999,
+    "decision": "reject",
+    "timestamp": "2026-04-01T01:13:06.099445+00:00",
+    "pnl": 0.0,
+    "final_score": 0.84556811168
+  },
+  {
+    "market_id": "polymarket:test-enter",
+    "model_probability": 0.4783828649096,
+    "market_probability": 0.39,
+    "edge": 0.08838286490960001,
+    "decision": "reject",
+    "timestamp": "2026-04-01T01:13:06.099445+00:00",
+    "pnl": 0.0,
+    "final_score": 0.8400657298192001
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "slice-0",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T01:19:08.901905+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "slice-1",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T01:19:08.901905+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "slice-2",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T01:19:08.901905+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "slice-3",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T01:19:08.901905+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "mkt:btc-next-15-minutes",
+    "model_probability": 0.61260600704,
+    "market_probability": 0.7,
+    "edge": -0.08739399295999994,
+    "decision": "reject",
+    "timestamp": "2026-04-01T01:19:09.003426+00:00",
+    "pnl": 0.0,
+    "final_score": 0.49521201408000015
+  },
+  {
+    "market_id": "mkt:celebrity-meme-coin",
+    "model_probability": 0.40096098176,
+    "market_probability": 0.2,
+    "edge": 0.20096098176,
+    "decision": "reject",
+    "timestamp": "2026-04-01T01:19:09.050255+00:00",
+    "pnl": 0.0,
+    "final_score": 0.8700000000000001
+  },
+  {
+    "market_id": "mkt:test",
+    "model_probability": 0.55,
+    "market_probability": 0.5,
+    "edge": 0.05,
+    "decision": "reject",
+    "timestamp": "2026-04-01T01:19:09.085977+00:00",
+    "pnl": 0.0,
+    "final_score": 0.0
+  },
+  {
+    "market_id": "polymarket:test-enter",
+    "model_probability": 0.47778405584,
+    "market_probability": 0.39,
+    "edge": 0.08778405583999999,
+    "decision": "reject",
+    "timestamp": "2026-04-01T01:19:09.188792+00:00",
+    "pnl": 0.0,
+    "final_score": 0.84556811168
+  },
+  {
+    "market_id": "polymarket:test-enter",
+    "model_probability": 0.4783828649096,
+    "market_probability": 0.39,
+    "edge": 0.08838286490960001,
+    "decision": "reject",
+    "timestamp": "2026-04-01T01:19:09.188792+00:00",
+    "pnl": 0.0,
+    "final_score": 0.8400657298192001
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "slice-0",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T01:20:20.142685+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "slice-1",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T01:20:20.142685+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "slice-2",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T01:20:20.142685+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "slice-3",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T01:20:20.142685+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "mkt:btc-next-15-minutes",
+    "model_probability": 0.61260600704,
+    "market_probability": 0.7,
+    "edge": -0.08739399295999994,
+    "decision": "reject",
+    "timestamp": "2026-04-01T01:20:20.259905+00:00",
+    "pnl": 0.0,
+    "final_score": 0.49521201408000015
+  },
+  {
+    "market_id": "mkt:celebrity-meme-coin",
+    "model_probability": 0.40096098176,
+    "market_probability": 0.2,
+    "edge": 0.20096098176,
+    "decision": "reject",
+    "timestamp": "2026-04-01T01:20:20.345947+00:00",
+    "pnl": 0.0,
+    "final_score": 0.8700000000000001
+  },
+  {
+    "market_id": "mkt:test",
+    "model_probability": 0.55,
+    "market_probability": 0.5,
+    "edge": 0.05,
+    "decision": "reject",
+    "timestamp": "2026-04-01T01:20:20.380430+00:00",
+    "pnl": 0.0,
+    "final_score": 0.0
+  },
+  {
+    "market_id": "polymarket:test-enter",
+    "model_probability": 0.47778405584,
+    "market_probability": 0.39,
+    "edge": 0.08778405583999999,
+    "decision": "reject",
+    "timestamp": "2026-04-01T01:20:20.488856+00:00",
+    "pnl": 0.0,
+    "final_score": 0.84556811168
+  },
+  {
+    "market_id": "polymarket:test-enter",
+    "model_probability": 0.4783828649096,
+    "market_probability": 0.39,
+    "edge": 0.08838286490960001,
+    "decision": "reject",
+    "timestamp": "2026-04-01T01:20:20.488856+00:00",
+    "pnl": 0.0,
+    "final_score": 0.8400657298192001
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "slice-0",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T01:22:51.569968+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "slice-1",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T01:22:51.569968+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "slice-2",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T01:22:51.569968+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "slice-3",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T01:22:51.569968+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "mkt:btc-next-15-minutes",
+    "model_probability": 0.61260600704,
+    "market_probability": 0.7,
+    "edge": -0.08739399295999994,
+    "decision": "reject",
+    "timestamp": "2026-04-01T01:22:51.674220+00:00",
+    "pnl": 0.0,
+    "final_score": 0.49521201408000015
+  },
+  {
+    "market_id": "mkt:celebrity-meme-coin",
+    "model_probability": 0.40096098176,
+    "market_probability": 0.2,
+    "edge": 0.20096098176,
+    "decision": "reject",
+    "timestamp": "2026-04-01T01:22:51.721493+00:00",
+    "pnl": 0.0,
+    "final_score": 0.8700000000000001
+  },
+  {
+    "market_id": "mkt:test",
+    "model_probability": 0.55,
+    "market_probability": 0.5,
+    "edge": 0.05,
+    "decision": "reject",
+    "timestamp": "2026-04-01T01:22:51.754202+00:00",
+    "pnl": 0.0,
+    "final_score": 0.0
+  },
+  {
+    "market_id": "polymarket:test-enter",
+    "model_probability": 0.47778405584,
+    "market_probability": 0.39,
+    "edge": 0.08778405583999999,
+    "decision": "reject",
+    "timestamp": "2026-04-01T01:22:51.861322+00:00",
+    "pnl": 0.0,
+    "final_score": 0.84556811168
+  },
+  {
+    "market_id": "polymarket:test-enter",
+    "model_probability": 0.4783828649096,
+    "market_probability": 0.39,
+    "edge": 0.08838286490960001,
+    "decision": "reject",
+    "timestamp": "2026-04-01T01:22:51.861322+00:00",
+    "pnl": 0.0,
+    "final_score": 0.8400657298192001
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "slice-0",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T01:23:50.074262+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "slice-1",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T01:23:50.074262+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "slice-2",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T01:23:50.074262+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "slice-3",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T01:23:50.074262+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "mkt:btc-next-15-minutes",
+    "model_probability": 0.61260600704,
+    "market_probability": 0.7,
+    "edge": -0.08739399295999994,
+    "decision": "reject",
+    "timestamp": "2026-04-01T01:23:50.181447+00:00",
+    "pnl": 0.0,
+    "final_score": 0.49521201408000015
+  },
+  {
+    "market_id": "mkt:celebrity-meme-coin",
+    "model_probability": 0.40096098176,
+    "market_probability": 0.2,
+    "edge": 0.20096098176,
+    "decision": "reject",
+    "timestamp": "2026-04-01T01:23:50.225292+00:00",
+    "pnl": 0.0,
+    "final_score": 0.8700000000000001
+  },
+  {
+    "market_id": "mkt:test",
+    "model_probability": 0.55,
+    "market_probability": 0.5,
+    "edge": 0.05,
+    "decision": "reject",
+    "timestamp": "2026-04-01T01:23:50.254563+00:00",
+    "pnl": 0.0,
+    "final_score": 0.0
+  },
+  {
+    "market_id": "polymarket:test-enter",
+    "model_probability": 0.47778405584,
+    "market_probability": 0.39,
+    "edge": 0.08778405583999999,
+    "decision": "reject",
+    "timestamp": "2026-04-01T01:23:50.352725+00:00",
+    "pnl": 0.0,
+    "final_score": 0.84556811168
+  },
+  {
+    "market_id": "polymarket:test-enter",
+    "model_probability": 0.4783828649096,
+    "market_probability": 0.39,
+    "edge": 0.08838286490960001,
+    "decision": "reject",
+    "timestamp": "2026-04-01T01:23:50.352725+00:00",
+    "pnl": 0.0,
+    "final_score": 0.8400657298192001
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "slice-0",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T01:36:22.175685+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "slice-1",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T01:36:22.175685+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "slice-2",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T01:36:22.175685+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "slice-3",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T01:36:22.175685+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "mkt:btc-next-15-minutes",
+    "model_probability": 0.61260600704,
+    "market_probability": 0.7,
+    "edge": -0.08739399295999994,
+    "decision": "reject",
+    "timestamp": "2026-04-01T01:36:22.277281+00:00",
+    "pnl": 0.0,
+    "final_score": 0.49521201408000015
+  },
+  {
+    "market_id": "mkt:celebrity-meme-coin",
+    "model_probability": 0.40096098176,
+    "market_probability": 0.2,
+    "edge": 0.20096098176,
+    "decision": "reject",
+    "timestamp": "2026-04-01T01:36:22.324553+00:00",
+    "pnl": 0.0,
+    "final_score": 0.8700000000000001
+  },
+  {
+    "market_id": "mkt:test",
+    "model_probability": 0.55,
+    "market_probability": 0.5,
+    "edge": 0.05,
+    "decision": "reject",
+    "timestamp": "2026-04-01T01:36:22.355195+00:00",
+    "pnl": 0.0,
+    "final_score": 0.0
+  },
+  {
+    "market_id": "polymarket:test-enter",
+    "model_probability": 0.47778405584,
+    "market_probability": 0.39,
+    "edge": 0.08778405583999999,
+    "decision": "reject",
+    "timestamp": "2026-04-01T01:36:22.458921+00:00",
+    "pnl": 0.0,
+    "final_score": 0.84556811168
+  },
+  {
+    "market_id": "polymarket:test-enter",
+    "model_probability": 0.4783828649096,
+    "market_probability": 0.39,
+    "edge": 0.08838286490960001,
+    "decision": "reject",
+    "timestamp": "2026-04-01T01:36:22.458921+00:00",
+    "pnl": 0.0,
+    "final_score": 0.8400657298192001
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "slice-0",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T01:37:13.805948+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "slice-1",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T01:37:13.805948+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "slice-2",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T01:37:13.805948+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "slice-3",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T01:37:13.805948+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "mkt:btc-next-15-minutes",
+    "model_probability": 0.61260600704,
+    "market_probability": 0.7,
+    "edge": -0.08739399295999994,
+    "decision": "reject",
+    "timestamp": "2026-04-01T01:37:13.910255+00:00",
+    "pnl": 0.0,
+    "final_score": 0.49521201408000015
+  },
+  {
+    "market_id": "mkt:celebrity-meme-coin",
+    "model_probability": 0.40096098176,
+    "market_probability": 0.2,
+    "edge": 0.20096098176,
+    "decision": "reject",
+    "timestamp": "2026-04-01T01:37:13.957734+00:00",
+    "pnl": 0.0,
+    "final_score": 0.8700000000000001
+  },
+  {
+    "market_id": "mkt:test",
+    "model_probability": 0.55,
+    "market_probability": 0.5,
+    "edge": 0.05,
+    "decision": "reject",
+    "timestamp": "2026-04-01T01:37:13.988957+00:00",
+    "pnl": 0.0,
+    "final_score": 0.0
+  },
+  {
+    "market_id": "polymarket:test-enter",
+    "model_probability": 0.47778405584,
+    "market_probability": 0.39,
+    "edge": 0.08778405583999999,
+    "decision": "reject",
+    "timestamp": "2026-04-01T01:37:14.095441+00:00",
+    "pnl": 0.0,
+    "final_score": 0.84556811168
+  },
+  {
+    "market_id": "polymarket:test-enter",
+    "model_probability": 0.4783828649096,
+    "market_probability": 0.39,
+    "edge": 0.08838286490960001,
+    "decision": "reject",
+    "timestamp": "2026-04-01T01:37:14.095441+00:00",
+    "pnl": 0.0,
+    "final_score": 0.8400657298192001
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "slice-0",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T01:37:37.015632+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "slice-1",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T01:37:37.015632+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "slice-2",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T01:37:37.015632+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "slice-3",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T01:37:37.015632+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "mkt:btc-next-15-minutes",
+    "model_probability": 0.61260600704,
+    "market_probability": 0.7,
+    "edge": -0.08739399295999994,
+    "decision": "reject",
+    "timestamp": "2026-04-01T01:37:37.134038+00:00",
+    "pnl": 0.0,
+    "final_score": 0.49521201408000015
+  },
+  {
+    "market_id": "mkt:celebrity-meme-coin",
+    "model_probability": 0.40096098176,
+    "market_probability": 0.2,
+    "edge": 0.20096098176,
+    "decision": "reject",
+    "timestamp": "2026-04-01T01:37:37.183420+00:00",
+    "pnl": 0.0,
+    "final_score": 0.8700000000000001
+  },
+  {
+    "market_id": "mkt:test",
+    "model_probability": 0.55,
+    "market_probability": 0.5,
+    "edge": 0.05,
+    "decision": "reject",
+    "timestamp": "2026-04-01T01:37:37.214206+00:00",
+    "pnl": 0.0,
+    "final_score": 0.0
+  },
+  {
+    "market_id": "polymarket:test-enter",
+    "model_probability": 0.47778405584,
+    "market_probability": 0.39,
+    "edge": 0.08778405583999999,
+    "decision": "reject",
+    "timestamp": "2026-04-01T01:37:37.319102+00:00",
+    "pnl": 0.0,
+    "final_score": 0.84556811168
+  },
+  {
+    "market_id": "polymarket:test-enter",
+    "model_probability": 0.4783828649096,
+    "market_probability": 0.39,
+    "edge": 0.08838286490960001,
+    "decision": "reject",
+    "timestamp": "2026-04-01T01:37:37.319102+00:00",
+    "pnl": 0.0,
+    "final_score": 0.8400657298192001
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "slice-0",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T01:45:35.789327+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "slice-1",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T01:45:35.789327+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "slice-2",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T01:45:35.789327+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "slice-3",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T01:45:35.789327+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "mkt:btc-next-15-minutes",
+    "model_probability": 0.61260600704,
+    "market_probability": 0.7,
+    "edge": -0.08739399295999994,
+    "decision": "reject",
+    "timestamp": "2026-04-01T01:45:35.902680+00:00",
+    "pnl": 0.0,
+    "final_score": 0.49521201408000015
+  },
+  {
+    "market_id": "mkt:celebrity-meme-coin",
+    "model_probability": 0.40096098176,
+    "market_probability": 0.2,
+    "edge": 0.20096098176,
+    "decision": "reject",
+    "timestamp": "2026-04-01T01:45:35.954938+00:00",
+    "pnl": 0.0,
+    "final_score": 0.8700000000000001
+  },
+  {
+    "market_id": "mkt:test",
+    "model_probability": 0.55,
+    "market_probability": 0.5,
+    "edge": 0.05,
+    "decision": "reject",
+    "timestamp": "2026-04-01T01:45:35.987284+00:00",
+    "pnl": 0.0,
+    "final_score": 0.0
+  },
+  {
+    "market_id": "polymarket:test-enter",
+    "model_probability": 0.47778405584,
+    "market_probability": 0.39,
+    "edge": 0.08778405583999999,
+    "decision": "reject",
+    "timestamp": "2026-04-01T01:45:36.097559+00:00",
+    "pnl": 0.0,
+    "final_score": 0.84556811168
+  },
+  {
+    "market_id": "polymarket:test-enter",
+    "model_probability": 0.4783828649096,
+    "market_probability": 0.39,
+    "edge": 0.08838286490960001,
+    "decision": "reject",
+    "timestamp": "2026-04-01T01:45:36.097559+00:00",
+    "pnl": 0.0,
+    "final_score": 0.8400657298192001
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "slice-0",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T01:54:00.031031+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "slice-1",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T01:54:00.031031+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "slice-2",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T01:54:00.031031+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "slice-3",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T01:54:00.031031+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "mkt:btc-next-15-minutes",
+    "model_probability": 0.61260600704,
+    "market_probability": 0.7,
+    "edge": -0.08739399295999994,
+    "decision": "reject",
+    "timestamp": "2026-04-01T01:54:00.172234+00:00",
+    "pnl": 0.0,
+    "final_score": 0.49521201408000015
+  },
+  {
+    "market_id": "mkt:celebrity-meme-coin",
+    "model_probability": 0.40096098176,
+    "market_probability": 0.2,
+    "edge": 0.20096098176,
+    "decision": "reject",
+    "timestamp": "2026-04-01T01:54:00.228438+00:00",
+    "pnl": 0.0,
+    "final_score": 0.8700000000000001
+  },
+  {
+    "market_id": "mkt:test",
+    "model_probability": 0.55,
+    "market_probability": 0.5,
+    "edge": 0.05,
+    "decision": "reject",
+    "timestamp": "2026-04-01T01:54:00.264476+00:00",
+    "pnl": 0.0,
+    "final_score": 0.0
+  },
+  {
+    "market_id": "polymarket:test-enter",
+    "model_probability": 0.47778405584,
+    "market_probability": 0.39,
+    "edge": 0.08778405583999999,
+    "decision": "reject",
+    "timestamp": "2026-04-01T01:54:00.382771+00:00",
+    "pnl": 0.0,
+    "final_score": 0.84556811168
+  },
+  {
+    "market_id": "polymarket:test-enter",
+    "model_probability": 0.4783828649096,
+    "market_probability": 0.39,
+    "edge": 0.08838286490960001,
+    "decision": "reject",
+    "timestamp": "2026-04-01T01:54:00.382771+00:00",
+    "pnl": 0.0,
+    "final_score": 0.8400657298192001
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "slice-0",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T02:03:24.122215+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "slice-1",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T02:03:24.122215+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "slice-2",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T02:03:24.122215+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "slice-3",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T02:03:24.122215+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "mkt:btc-next-15-minutes",
+    "model_probability": 0.61260600704,
+    "market_probability": 0.7,
+    "edge": -0.08739399295999994,
+    "decision": "reject",
+    "timestamp": "2026-04-01T02:03:24.255246+00:00",
+    "pnl": 0.0,
+    "final_score": 0.49521201408000015
+  },
+  {
+    "market_id": "mkt:celebrity-meme-coin",
+    "model_probability": 0.40096098176,
+    "market_probability": 0.2,
+    "edge": 0.20096098176,
+    "decision": "reject",
+    "timestamp": "2026-04-01T02:03:24.315816+00:00",
+    "pnl": 0.0,
+    "final_score": 0.8700000000000001
+  },
+  {
+    "market_id": "mkt:test",
+    "model_probability": 0.55,
+    "market_probability": 0.5,
+    "edge": 0.05,
+    "decision": "reject",
+    "timestamp": "2026-04-01T02:03:24.355523+00:00",
+    "pnl": 0.0,
+    "final_score": 0.0
+  },
+  {
+    "market_id": "polymarket:test-enter",
+    "model_probability": 0.47778405584,
+    "market_probability": 0.39,
+    "edge": 0.08778405583999999,
+    "decision": "reject",
+    "timestamp": "2026-04-01T02:03:24.496256+00:00",
+    "pnl": 0.0,
+    "final_score": 0.84556811168
+  },
+  {
+    "market_id": "polymarket:test-enter",
+    "model_probability": 0.4783828649096,
+    "market_probability": 0.39,
+    "edge": 0.08838286490960001,
+    "decision": "reject",
+    "timestamp": "2026-04-01T02:03:24.496256+00:00",
+    "pnl": 0.0,
+    "final_score": 0.8400657298192001
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "slice-0",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T02:06:36.695296+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "slice-1",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T02:06:36.695296+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "slice-2",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T02:06:36.695296+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "slice-3",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T02:06:36.695296+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "mkt:btc-next-15-minutes",
+    "model_probability": 0.61260600704,
+    "market_probability": 0.7,
+    "edge": -0.08739399295999994,
+    "decision": "reject",
+    "timestamp": "2026-04-01T02:06:36.810254+00:00",
+    "pnl": 0.0,
+    "final_score": 0.49521201408000015
+  },
+  {
+    "market_id": "mkt:celebrity-meme-coin",
+    "model_probability": 0.40096098176,
+    "market_probability": 0.2,
+    "edge": 0.20096098176,
+    "decision": "reject",
+    "timestamp": "2026-04-01T02:06:36.858952+00:00",
+    "pnl": 0.0,
+    "final_score": 0.8700000000000001
+  },
+  {
+    "market_id": "mkt:test",
+    "model_probability": 0.55,
+    "market_probability": 0.5,
+    "edge": 0.05,
+    "decision": "reject",
+    "timestamp": "2026-04-01T02:06:36.891034+00:00",
+    "pnl": 0.0,
+    "final_score": 0.0
+  },
+  {
+    "market_id": "polymarket:test-enter",
+    "model_probability": 0.47778405584,
+    "market_probability": 0.39,
+    "edge": 0.08778405583999999,
+    "decision": "reject",
+    "timestamp": "2026-04-01T02:06:36.997637+00:00",
+    "pnl": 0.0,
+    "final_score": 0.84556811168
+  },
+  {
+    "market_id": "polymarket:test-enter",
+    "model_probability": 0.4783828649096,
+    "market_probability": 0.39,
+    "edge": 0.08838286490960001,
+    "decision": "reject",
+    "timestamp": "2026-04-01T02:06:36.997637+00:00",
+    "pnl": 0.0,
+    "final_score": 0.8400657298192001
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
+  },
+  {
+    "market_id": "slice-0",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T02:20:51.273934+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "slice-1",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T02:20:51.273934+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "slice-2",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T02:20:51.273934+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "slice-3",
+    "model_probability": 0.6002955863985395,
+    "market_probability": 0.39,
+    "edge": 0.2102955863985395,
+    "decision": "enter",
+    "timestamp": "2026-04-01T02:20:51.273934+00:00",
+    "pnl": 0.0,
+    "final_score": 0.71
+  },
+  {
+    "market_id": "mkt:btc-next-15-minutes",
+    "model_probability": 0.61260600704,
+    "market_probability": 0.7,
+    "edge": -0.08739399295999994,
+    "decision": "reject",
+    "timestamp": "2026-04-01T02:20:51.391827+00:00",
+    "pnl": 0.0,
+    "final_score": 0.49521201408000015
+  },
+  {
+    "market_id": "mkt:celebrity-meme-coin",
+    "model_probability": 0.40096098176,
+    "market_probability": 0.2,
+    "edge": 0.20096098176,
+    "decision": "reject",
+    "timestamp": "2026-04-01T02:20:51.443423+00:00",
+    "pnl": 0.0,
+    "final_score": 0.8700000000000001
+  },
+  {
+    "market_id": "mkt:test",
+    "model_probability": 0.55,
+    "market_probability": 0.5,
+    "edge": 0.05,
+    "decision": "reject",
+    "timestamp": "2026-04-01T02:20:51.477220+00:00",
+    "pnl": 0.0,
+    "final_score": 0.0
+  },
+  {
+    "market_id": "polymarket:test-enter",
+    "model_probability": 0.47778405584,
+    "market_probability": 0.39,
+    "edge": 0.08778405583999999,
+    "decision": "reject",
+    "timestamp": "2026-04-01T02:20:51.597035+00:00",
+    "pnl": 0.0,
+    "final_score": 0.84556811168
+  },
+  {
+    "market_id": "polymarket:test-enter",
+    "model_probability": 0.4783828649096,
+    "market_probability": 0.39,
+    "edge": 0.08838286490960001,
+    "decision": "reject",
+    "timestamp": "2026-04-01T02:20:51.597035+00:00",
+    "pnl": 0.0,
+    "final_score": 0.8400657298192001
+  },
+  {
+    "market_id": "polymarket:pm-weather-1",
+    "model_probability": 0.489164635151584,
+    "market_probability": 0.46,
+    "edge": 0.029164635151583962,
+    "decision": "reject",
+    "timestamp": "2026-04-01T00:20:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.6966292703031679
+  },
+  {
+    "market_id": "polymarket:pm-btc-fast-1",
+    "model_probability": 0.46861311065337596,
+    "market_probability": 0.41,
+    "edge": 0.05861311065337599,
+    "decision": "enter",
+    "timestamp": "2026-04-01T00:31:00+00:00",
+    "pnl": 0.0,
+    "final_score": 0.800526221306752
   }
 ]

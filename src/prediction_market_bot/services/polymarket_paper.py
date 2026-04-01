@@ -61,9 +61,12 @@ class PolymarketPaperTradingService:
             "rendered": (
                 render_source_diagnostics(
                     data_source=provider.last_diagnostics.data_source,
+                    raw_markets_loaded=provider.last_diagnostics.raw_markets_loaded,
                     markets_fetched=provider.last_diagnostics.markets_fetched,
                     markets_filtered_out=provider.last_diagnostics.markets_filtered_out,
                     filtered_reasons=provider.last_diagnostics.filtered_reasons,
+                    candidate_by_slice=provider.last_diagnostics.candidate_by_slice,
+                    surviving_by_slice=provider.last_diagnostics.surviving_by_slice,
                     errors=provider.last_diagnostics.errors,
                 )
                 + "\n"

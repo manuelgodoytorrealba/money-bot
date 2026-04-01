@@ -89,6 +89,22 @@ class TestRepricingCapture(unittest.TestCase):
         self.assertIn(paper_assessment.entry_gate_reason, {"repricing_checks_passed", "low_execution_feasibility_btc_fast"})
         self.assertEqual(live_assessment.entry_gate_reason, "low_execution_feasibility_btc_fast")
 
+    def test_btc_fast_paper_mode_relaxes_freshness_and_ev_only_in_paper(self) -> None:
+        snapshot = self._snapshot("Will BTC be above $112,000 in the next 15 minutes?", "btc-next-15-minutes", "crypto", 0.41, 0.02, 0.25)
+        signal = ProbabilityRevisionEngine(self.config.settings).evaluate(snapshot)
+        paper_engine = RepricingCaptureEngine(self.config.settings, mode="paper")
+        live_engine = RepricingCaptureEngine(self.config.settings, mode="live")
+        stale_reference = snapshot.timestamp + timedelta(seconds=20)
+
+        paper_assessment = paper_engine.assess_entry(snapshot, signal, ev_net=0.0115, edge=0.06, reference_time=stale_reference)
+        live_assessment = live_engine.assess_entry(snapshot, signal, ev_net=0.0115, edge=0.06, reference_time=stale_reference)
+
+        self.assertEqual(paper_assessment.entry_gate_reason, "repricing_checks_passed")
+        self.assertIn(
+            live_assessment.entry_gate_reason,
+            {"stale_btc_fast_opportunity", "ev_too_small_btc_fast", "low_execution_feasibility_btc_fast"},
+        )
+
     def test_non_target_slice_rejected_even_with_positive_edge(self) -> None:
         with tempfile.TemporaryDirectory() as tmp_dir:
             db = Database(Path(tmp_dir) / "runtime.db")

@@ -314,6 +314,56 @@ CREATE TABLE IF NOT EXISTS paper_position_validation_metrics (
     exit_reason TEXT NOT NULL DEFAULT '',
     updated_at TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS latency_trades (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    market_id TEXT NOT NULL,
+    direction TEXT NOT NULL,
+    entry_price REAL NOT NULL,
+    exit_price REAL NOT NULL,
+    edge_at_entry REAL NOT NULL,
+    edge_at_exit REAL NOT NULL,
+    captured_fraction REAL NOT NULL,
+    mfe REAL NOT NULL,
+    mae REAL NOT NULL,
+    time_in_trade_seconds REAL NOT NULL,
+    exit_reason TEXT NOT NULL,
+    created_at TEXT NOT NULL,
+    slippage_cost REAL NOT NULL DEFAULT 0.0,
+    fees_cost REAL NOT NULL DEFAULT 0.0,
+    net_pnl REAL NOT NULL DEFAULT 0.0,
+    expected_pnl REAL NOT NULL DEFAULT 0.0,
+    edge_capture_ratio REAL NOT NULL DEFAULT 0.0,
+    latency_advantage_score REAL NOT NULL DEFAULT 0.0,
+    is_event_driven INTEGER NOT NULL DEFAULT 0,
+    edge_survival_time_ms REAL NOT NULL DEFAULT 0.0,
+    asset_symbol TEXT NOT NULL DEFAULT '',
+    movement_capture REAL NOT NULL DEFAULT 0.0,
+    velocity_1s REAL NOT NULL DEFAULT 0.0,
+    micro_velocity REAL NOT NULL DEFAULT 0.0,
+    velocity_5s REAL NOT NULL DEFAULT 0.0,
+    price_acceleration REAL NOT NULL DEFAULT 0.0,
+    tick_direction_changes INTEGER NOT NULL DEFAULT 0,
+    momentum_strength REAL NOT NULL DEFAULT 0.0,
+    momentum_decay_rate REAL NOT NULL DEFAULT 0.0,
+    velocity_drop_after_peak REAL NOT NULL DEFAULT 0.0,
+    reversal_signal INTEGER NOT NULL DEFAULT 0,
+    reversal_strength REAL NOT NULL DEFAULT 0.0,
+    trade_quality_score REAL NOT NULL DEFAULT 0.0,
+    trade_quality_level TEXT NOT NULL DEFAULT '',
+    entry_type TEXT NOT NULL DEFAULT '',
+    is_momentum_trade INTEGER NOT NULL DEFAULT 0,
+    profit_per_second REAL NOT NULL DEFAULT 0.0,
+    entry_latency_ms REAL NOT NULL DEFAULT 0.0,
+    exit_latency_ms REAL NOT NULL DEFAULT 0.0,
+    strategy_mode TEXT NOT NULL DEFAULT 'latency_hft',
+    market_regime TEXT NOT NULL DEFAULT '',
+    activation_time TEXT NOT NULL DEFAULT '',
+    entry_time_in_window_seconds REAL NOT NULL DEFAULT 0.0,
+    seconds_to_close_at_entry REAL NOT NULL DEFAULT 0.0,
+    late_entry_mode INTEGER NOT NULL DEFAULT 0
+);
+CREATE INDEX IF NOT EXISTS idx_latency_trades_created_at
+    ON latency_trades(created_at DESC);
 """
 
 
@@ -326,6 +376,7 @@ class Database:
 
     def initialize(self) -> None:
         self.connection.executescript(SCHEMA)
+        self._ensure_latency_trade_columns()
         self.connection.commit()
 
     def execute(self, sql: str, params: tuple[Any, ...] = ()) -> None:
@@ -346,3 +397,51 @@ class Database:
 
     def close(self) -> None:
         self.connection.close()
+
+    def _ensure_latency_trade_columns(self) -> None:
+        rows = self.connection.execute("PRAGMA table_info(latency_trades)").fetchall()
+        if not rows:
+            return
+        existing = {str(row[1]) for row in rows}
+        required = {
+            "slippage_cost": "REAL NOT NULL DEFAULT 0.0",
+            "fees_cost": "REAL NOT NULL DEFAULT 0.0",
+            "net_pnl": "REAL NOT NULL DEFAULT 0.0",
+            "expected_pnl": "REAL NOT NULL DEFAULT 0.0",
+            "edge_capture_ratio": "REAL NOT NULL DEFAULT 0.0",
+            "latency_advantage_score": "REAL NOT NULL DEFAULT 0.0",
+            "is_event_driven": "INTEGER NOT NULL DEFAULT 0",
+            "edge_survival_time_ms": "REAL NOT NULL DEFAULT 0.0",
+            "asset_symbol": "TEXT NOT NULL DEFAULT ''",
+            "movement_capture": "REAL NOT NULL DEFAULT 0.0",
+            "velocity_1s": "REAL NOT NULL DEFAULT 0.0",
+            "micro_velocity": "REAL NOT NULL DEFAULT 0.0",
+            "velocity_5s": "REAL NOT NULL DEFAULT 0.0",
+            "price_acceleration": "REAL NOT NULL DEFAULT 0.0",
+            "tick_direction_changes": "INTEGER NOT NULL DEFAULT 0",
+            "momentum_strength": "REAL NOT NULL DEFAULT 0.0",
+            "momentum_decay_rate": "REAL NOT NULL DEFAULT 0.0",
+            "velocity_drop_after_peak": "REAL NOT NULL DEFAULT 0.0",
+            "reversal_signal": "INTEGER NOT NULL DEFAULT 0",
+            "reversal_strength": "REAL NOT NULL DEFAULT 0.0",
+            "trade_quality_score": "REAL NOT NULL DEFAULT 0.0",
+            "trade_quality_level": "TEXT NOT NULL DEFAULT ''",
+            "entry_type": "TEXT NOT NULL DEFAULT ''",
+            "is_momentum_trade": "INTEGER NOT NULL DEFAULT 0",
+            "profit_per_second": "REAL NOT NULL DEFAULT 0.0",
+            "entry_latency_ms": "REAL NOT NULL DEFAULT 0.0",
+            "exit_latency_ms": "REAL NOT NULL DEFAULT 0.0",
+            "strategy_mode": "TEXT NOT NULL DEFAULT 'latency_hft'",
+            "market_regime": "TEXT NOT NULL DEFAULT ''",
+            "activation_time": "TEXT NOT NULL DEFAULT ''",
+            "entry_time_in_window_seconds": "REAL NOT NULL DEFAULT 0.0",
+            "seconds_to_close_at_entry": "REAL NOT NULL DEFAULT 0.0",
+            "late_entry_mode": "INTEGER NOT NULL DEFAULT 0",
+        }
+        for column, ddl in required.items():
+            if column not in existing:
+                try:
+                    self.connection.execute(f"ALTER TABLE latency_trades ADD COLUMN {column} {ddl}")
+                except sqlite3.OperationalError as exc:
+                    if "duplicate column name" not in str(exc).lower():
+                        raise

@@ -195,10 +195,77 @@ class TestOperationalReviewAndPolymarket(unittest.TestCase):
         with patch("prediction_market_bot.adapters.polymarket.urlopen", side_effect=_fake_urlopen):
             snapshots = provider.fetch(limit=1)
         self.assertEqual(len(snapshots), 1)
-        self.assertIn("markets?active=true&closed=false&limit=1", captured["full_url"])
+        self.assertIn("markets?active=true&closed=false&limit=8", captured["full_url"])
         lowered_headers = {key.lower(): value for key, value in captured["headers"].items()}
         self.assertIn("user-agent", lowered_headers)
         self.assertEqual(lowered_headers["accept"], "application/json")
+
+    def test_polymarket_provider_live_overfetches_for_target_slice_coverage(self) -> None:
+        os.environ["APP_CONFIG_PATH"] = "config/settings.example.yaml"
+        config = load_config()
+        config.settings["polymarket"]["use_midpoint_prices"] = False
+        provider = PolymarketPaperMarketDataProvider(config.settings)
+        captured = {}
+
+        def _fake_load_markets(limit, diagnostics):
+            captured["limit"] = limit
+            return [{
+                "id": "live-1",
+                "question": "Live market",
+                "slug": "live-market",
+                "category": "macro",
+                "liquidity": 5000,
+                "volume": 7000,
+                "outcomes": "[\"Yes\", \"No\"]",
+                "outcomePrices": "[\"0.52\", \"0.48\"]",
+                "clobTokenIds": "[\"1\", \"2\"]",
+                "createdAt": "2026-03-29T10:00:00Z",
+                "updatedAt": "2026-03-29T10:05:00Z",
+            }]
+
+        with patch.object(provider, "_load_markets", side_effect=_fake_load_markets):
+            provider.fetch(limit=5)
+        self.assertEqual(captured["limit"], 40)
+
+    def test_polymarket_provider_allows_btc_fast_under_two_hours(self) -> None:
+        os.environ["APP_CONFIG_PATH"] = "config/settings.example.yaml"
+        config = load_config()
+        config.settings["polymarket"]["use_midpoint_prices"] = False
+        provider = PolymarketPaperMarketDataProvider(config.settings)
+        market = {
+            "id": "btc-fast-live",
+            "question": "Will BTC be above $112,000 in the next 15 minutes?",
+            "slug": "btc-above-112k-next-15-minutes",
+            "category": "crypto",
+            "liquidity": 22000,
+            "volume": 54000,
+            "outcomes": "[\"Yes\", \"No\"]",
+            "outcomePrices": "[\"0.41\", \"0.59\"]",
+            "clobTokenIds": "[\"333333\", \"444444\"]",
+            "createdAt": "2026-04-01T00:10:00Z",
+            "updatedAt": "2026-04-01T00:31:00Z",
+            "endDate": "2026-04-01T00:45:00Z",
+            "bestBid": "0.40",
+            "bestAsk": "0.42",
+        }
+        snapshot = provider._to_snapshot(market, provider.last_diagnostics)
+        self.assertIsNotNone(snapshot)
+
+    def test_polymarket_provider_does_not_false_match_ukraine_as_weather(self) -> None:
+        os.environ["APP_CONFIG_PATH"] = "config/settings.example.yaml"
+        config = load_config()
+        provider = PolymarketPaperMarketDataProvider(config.settings)
+        self.assertEqual(
+            provider._strategy_slice_for_item(
+                {
+                    "id": "macro-1",
+                    "question": "Russia-Ukraine Ceasefire before GTA VI?",
+                    "slug": "russia-ukraine-ceasefire-before-gta-vi",
+                    "endDate": "2026-07-31T12:00:00Z",
+                }
+            ),
+            "IGNORE",
+        )
 
     def test_polymarket_provider_fetch_failure_raises_without_fallback(self) -> None:
         os.environ["APP_CONFIG_PATH"] = "config/settings.example.yaml"

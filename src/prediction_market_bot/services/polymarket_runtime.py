@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import logging
 import time
+from collections import Counter
 from datetime import datetime, timedelta, timezone
 
 from prediction_market_bot.adapters.polymarket import PolymarketPaperMarketDataProvider, PolymarketProviderError
@@ -168,6 +169,10 @@ class PolymarketRuntimeService:
         exited_market_ids = {exit_record["market_id"] for exit_record in exits}
         records: list[dict] = []
         filtered_non_target_universe = 0
+        gate_reasons: Counter[str] = Counter()
+        rationales: Counter[str] = Counter()
+        reviewed_by_slice: Counter[str] = Counter()
+        entered_by_slice: Counter[str] = Counter()
         for snapshot in snapshots:
             if snapshot.market_id in exited_market_ids:
                 continue
@@ -226,6 +231,11 @@ class PolymarketRuntimeService:
             }
             if order is not None and decision.action in {DecisionAction.ENTER, DecisionAction.SCALE_IN}:
                 self._upsert_position_context(snapshot, decision)
+            gate_reasons[decision.entry_gate_reason or "unknown"] += 1
+            rationales[decision.rationale or "unknown"] += 1
+            reviewed_by_slice[decision.strategy_slice] += 1
+            if order is not None:
+                entered_by_slice[decision.strategy_slice] += 1
             self.performance.update_market_memory(
                 market_id=snapshot.market_id,
                 question=snapshot.question,
@@ -250,6 +260,10 @@ class PolymarketRuntimeService:
             "unrealized_pnl": mtm["unrealized_pnl"],
             "exits_count": len(exits),
             "filtered_non_target_universe": filtered_non_target_universe,
+            "gate_reasons": dict(gate_reasons.most_common()),
+            "rationales": dict(rationales.most_common()),
+            "reviewed_by_slice": dict(reviewed_by_slice),
+            "entered_by_slice": dict(entered_by_slice),
             "data_source": self.provider.last_diagnostics.data_source,
             "markets_fetched": self.provider.last_diagnostics.markets_fetched,
             "markets_filtered_out": self.provider.last_diagnostics.markets_filtered_out,
@@ -271,13 +285,16 @@ class PolymarketRuntimeService:
             summary,
         )
         rendered = (
-            render_source_diagnostics(
-                data_source=self.provider.last_diagnostics.data_source,
-                markets_fetched=self.provider.last_diagnostics.markets_fetched,
-                markets_filtered_out=self.provider.last_diagnostics.markets_filtered_out,
-                filtered_reasons=self.provider.last_diagnostics.filtered_reasons,
-                errors=self.provider.last_diagnostics.errors,
-            )
+                render_source_diagnostics(
+                    data_source=self.provider.last_diagnostics.data_source,
+                    raw_markets_loaded=self.provider.last_diagnostics.raw_markets_loaded,
+                    markets_fetched=self.provider.last_diagnostics.markets_fetched,
+                    markets_filtered_out=self.provider.last_diagnostics.markets_filtered_out,
+                    filtered_reasons=self.provider.last_diagnostics.filtered_reasons,
+                    candidate_by_slice=self.provider.last_diagnostics.candidate_by_slice,
+                    surviving_by_slice=self.provider.last_diagnostics.surviving_by_slice,
+                    errors=self.provider.last_diagnostics.errors,
+                )
             + "\n"
             + self._render_cycle(records, summary, mtm)
         )
@@ -356,6 +373,13 @@ class PolymarketRuntimeService:
             heartbeat_minutes = int(self.settings.get("telegram", {}).get("summary_every_minutes", 60))
             if self._should_send_alert("heartbeat_summary", heartbeat_minutes * 60):
                 self._notify_system("heartbeat", self._format_heartbeat(self.performance.summarize_status()))
+        no_opportunity_every = int(self.runtime.get("no_opportunity_alert_every_cycles", 0))
+        if (
+            no_opportunity_every > 0
+            and cycle % no_opportunity_every == 0
+            and cycle_result["summary"].get("entered_count", 0) == 0
+        ):
+            self._notify_system("no_opportunity", self._format_no_opportunity(cycle_result["summary"]))
 
     def _maybe_send_learning_update(self, metrics: dict) -> None:
         if not bool(self.settings.get("telegram", {}).get("heartbeat_enabled", True)):
@@ -399,6 +423,9 @@ class PolymarketRuntimeService:
                 f"exits={summary.get('exits_count', 0)} positions={summary['positions_count']} "
                 f"unrealized_pnl={summary['unrealized_pnl']:.4f}"
             ),
+            f"gate_reasons={summary.get('gate_reasons', {})}",
+            f"rationales={summary.get('rationales', {})}",
+            f"reviewed_by_slice={summary.get('reviewed_by_slice', {})} entered_by_slice={summary.get('entered_by_slice', {})}",
             "",
         ]
         for record in records[: min(8, len(records))]:
@@ -545,6 +572,19 @@ class PolymarketRuntimeService:
     @staticmethod
     def _format_error_alert(kind: str, detail: str) -> str:
         return f"🔴 Error crítico\n\n{kind}\n{detail[:300]}"
+
+    @classmethod
+    def _format_no_opportunity(cls, summary: dict) -> str:
+        return "\n".join(
+            [
+                "🟡 Sin entradas",
+                "",
+                f"reviewed {summary.get('markets_reviewed', 0)} | filtered {summary.get('filtered_non_target_universe', 0)}",
+                f"por slice {summary.get('reviewed_by_slice', {})}",
+                f"gate {summary.get('gate_reasons', {})}",
+                f"rationale {summary.get('rationales', {})}",
+            ]
+        )
 
     @staticmethod
     def _format_optional_seconds(value: float | None) -> str:
